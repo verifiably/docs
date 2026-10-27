@@ -6,9 +6,9 @@ priority: 2
 size: s
 complexity: mid
 process: direct
-owner: main
+owner: docs/e4318e-second-tour
 created: 2026-10-24T00:43:13Z
-updated: 2026-10-27T01:31:38Z
+updated: 2026-10-27T01:32:43Z
 started: 2026-10-24T16:09:04Z
 depends: []
 parent: vdocs-d2d5ed
@@ -65,4 +65,6 @@ Ideas it wakes: On completion, run `tasks -C <root> note vdocs-c96d1b --no-revie
 - 2026-10-25T17:54:16Z (main): parked (waiting on user): User answers the closing check Q1-Q8 (true/false with a reason); then the agent scores, asks for ratings, writes §8 of the brief in a worktree (per-check ratings, which rules held or changed, go/no-go), notes vdocs-c96d1b, and closes the task
   provenance: {"harness_session":"claude-code:1b29140b-c89c-4277-9bf0-a637ec403f80","harness_session_source":"CLAUDE_CODE_SESSION_ID"}
 - 2026-10-27T01:31:38Z (main): resumed
+  provenance: {"harness_session":"claude-code:1b29140b-c89c-4277-9bf0-a637ec403f80","harness_session_source":"CLAUDE_CODE_SESSION_ID"}
+- 2026-10-27T01:32:43Z (docs/e4318e-second-tour): resumed
   provenance: {"harness_session":"claude-code:1b29140b-c89c-4277-9bf0-a637ec403f80","harness_session_source":"CLAUDE_CODE_SESSION_ID"}
