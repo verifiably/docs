@@ -8,7 +8,7 @@ complexity: mid
 process: direct
 owner: docs/e4318e-second-tour
 created: 2026-10-24T00:43:13Z
-updated: 2026-10-27T01:32:43Z
+updated: 2026-10-27T01:32:53Z
 started: 2026-10-24T16:09:04Z
 depends: []
 parent: vdocs-d2d5ed
@@ -68,3 +68,4 @@ Ideas it wakes: On completion, run `tasks -C <root> note vdocs-c96d1b --no-revie
   provenance: {"harness_session":"claude-code:1b29140b-c89c-4277-9bf0-a637ec403f80","harness_session_source":"CLAUDE_CODE_SESSION_ID"}
 - 2026-10-27T01:32:43Z (docs/e4318e-second-tour): resumed
   provenance: {"harness_session":"claude-code:1b29140b-c89c-4277-9bf0-a637ec403f80","harness_session_source":"CLAUDE_CODE_SESSION_ID"}
+- 2026-10-27T01:32:53Z (docs/e4318e-second-tour): worktree .worktrees/e4318e-second-tour (branch docs/e4318e-second-tour from main 80c37cc); just setup is a no-op (setup_cmd true); baseline just test (link checker) exit 0 but skipped every sibling (../atoms etc. not beside the WORK_ROOT worktree), so it verified no cross-repository links: not a full baseline; the main checkout's pre-commit run of just check covers them at merge
