@@ -8,7 +8,7 @@ complexity: mid
 process: direct
 owner: docs/e4318e-second-tour
 created: 2026-10-24T00:43:13Z
-updated: 2026-10-27T01:33:42Z
+updated: 2026-10-27T01:37:27Z
 started: 2026-10-24T16:09:04Z
 depends: []
 parent: vdocs-d2d5ed
@@ -70,3 +70,4 @@ Ideas it wakes: On completion, run `tasks -C <root> note vdocs-c96d1b --no-revie
   provenance: {"harness_session":"claude-code:1b29140b-c89c-4277-9bf0-a637ec403f80","harness_session_source":"CLAUDE_CODE_SESSION_ID"}
 - 2026-10-27T01:32:53Z (docs/e4318e-second-tour): worktree .worktrees/e4318e-second-tour (branch docs/e4318e-second-tour from main 80c37cc); just setup is a no-op (setup_cmd true); baseline just test (link checker) exit 0 but skipped every sibling (../atoms etc. not beside the WORK_ROOT worktree), so it verified no cross-repository links: not a full baseline; the main checkout's pre-commit run of just check covers them at merge
 - 2026-10-27T01:33:42Z (docs/e4318e-second-tour): closing check (true/false with reason): verdicts 8 of 8, reasons 5 of 8 (Q1 reason cited the post-COMMITTED rule, not stored-diagnostic/no-automatic-discharge; Q4 'every file in the spec restored' misses a preserved external blocker on a declared path; Q6 'never the disk' misses fresh observations as inputs); rated 'challenging, but helpful'. Side questions: answerability from presented text (rule change: sources per stop), FIRST_UNIMPLEMENTED meaning. User's doc-placement suggestion recorded on ops-9a11f4 (already P1, shelved) and lore-666ce3. Brief §8 committed b0bbff3 on docs/e4318e-second-tour; fresh reviewer dispatched
+- 2026-10-27T01:37:27Z (docs/e4318e-second-tour): review: impl round 1 — verdict: revise; findings: Important 4, Minor 7; reviewer: claude-code/claude-opus-5-5
