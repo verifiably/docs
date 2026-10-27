@@ -137,3 +137,70 @@ would have restated the stale claims. The skill should carry the ladder in §2, 
 check kinds above, the rules for the next tour, and a step that files each drift
 finding as a task in the project that owns it. Pilot it on a second repository before
 writing it, to see whether the rules generalise beyond beliefs.
+
+## 8. Second pilot (vdocs-e4318e, 2026-10-24 to 2026-10-26)
+
+One live tour of atoms, chosen as the repository furthest in domain from beliefs, run
+under the rules in §7. Five stops down the ladder in §2; stop 4 used atoms' five Python
+packages, since atoms declares no subsystems. Each answer key was recorded on the task
+before its check was shown. Ratings are the user's; scores are against the sources the
+tour quoted.
+
+| Stop | Check kind | Score | Rating |
+|---|---|---|---|
+| 1. Ecosystem placement | explain it back | right on the contract; one wrong claim (Dropbox across hosts, a stated non-guarantee), one half right (several agents: one host only), two refinements | helpful |
+| 2. Layers | choose the owning layer (A–G, shuffled) | 7 of 7 | useful |
+| 3. Repository | predict what happens (P1–P5) | 3 right, 2 half right | helpful |
+| 4. Subsystems | which package a change lands in (K–P) | 5 of 6 | helpful |
+| 5. Design and code | closing check across all stops: true or false, with a reason (Q1–Q8) | verdicts 8 of 8, reasons 5 of 8 | challenging, but helpful |
+
+**Which rules held.** All five rules in §7 carried to a repository with no shared
+domain:
+
+- Shuffling held: the ownership check no longer gave its answers away.
+- One kind of question per check held, the closing check included. "Mixed" there meant
+  mixed across stops, not mixed in kind.
+- Quoted sources held.
+- The closing check exposed what the earlier ones missed. Every verdict was right, but
+  three reasons were wrong: that a halt clears itself once the state can be
+  attributed, that recovery never reads the disk, and that a refusal restores every
+  declared path. A refusal keeps another writer's file.
+- Side questions were again as valuable as the checks. They led to most of the drift
+  findings below.
+
+**What changed.**
+
+- *Explain against what the learner knows, not the project's history.* Stop 1
+  quoted atoms' design on "each consumer re-implements ordering, ownership tracking,
+  and rollback … That split is the defect". That wording only makes sense against
+  proto-science's code. The learner had to ask what a consumer, ordering, ownership
+  and the split meant. Grounding an answer in a quoted line does not mean quoting its
+  jargon untranslated.
+- *Every check item is answerable from what the tour presented, and each stop lists
+  its sources.* The learner asked whether the closing check was meant to be answerable
+  from the tour's text alone. It was, but the needed lines were spread across five
+  stops and the scoring of earlier checks. Each stop should end with the paths it drew
+  on, and the closing check should name the stop each item draws on.
+- *Ask for a reason with each verdict.* Verdicts alone would have scored the closing
+  check 8 of 8 and hidden all three misconceptions.
+- *Re-read a source before quoting it at a later stop.* atoms' README lead was
+  rewritten by another session during the tour (atoms-dd5a5e), between stops 1 and 3.
+
+**Tours also audit the docs.** Filed in atoms: atoms-dd5a5e (state the problem
+against what a newcomer meets; landed the same day), atoms-783fc4 (the new lead's "as
+one step" reads as atomic visibility), atoms-46cc25 (README layout omits `atoms.chain`;
+the package description and the coordinator docstring lag the code), atoms-c0220c
+(design §12.2 cites §15 for a seam §15 never mentions) and atoms-495445 (an idea: no
+task tracks nodes adopting atoms). The learner's wider point, that dated design specs
+and plans should leave project repositories in favour of typed current documents
+(standards, data models, protocols), is recorded on ops-9a11f4 and lore-666ce3.
+
+**Did it meet the question?** Yes. The method transferred without changes to its
+ladder or check kinds, and the four rule changes above are refinements, not
+corrections. After the tour the learner could place behaviour by layer and package
+(7 of 7, 5 of 6) and predict commit, refusal and halt outcomes. What stayed shaky was
+the exact reach of each outcome: what a refusal restores, and what clears a halt.
+
+**Recommendation: go.** Write the skill vdocs-c96d1b would scope, carrying the ladder
+in §2, the check kinds and rules in §7 with the four changes above, and the drift-filing
+step.
