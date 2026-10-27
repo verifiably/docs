@@ -69,7 +69,7 @@ until it has proved useful.
 - What kind of check helps: quiz questions, explaining it back, predicting behaviour, or
   choosing between options? **Answered by the pilot**; see §7.
 - Where the distillation lands: a mindful thought, a note here, or a task? **The user,
-  after the pilot**; still open, so the pilot's distillation is §7 here.
+  after the pilot**; still open, so the pilots' distillations are §7 and §8 here.
 - Whether the tour's checks share a mechanism with autonomy's pausing to check
   understanding, from the same thought? **The user**; it would be filed in autonomy if
   it is pursued.
@@ -142,8 +142,8 @@ writing it, to see whether the rules generalise beyond beliefs.
 
 One live tour of atoms, chosen as the repository furthest in domain from beliefs, run
 under the rules in §7. Five stops down the ladder in §2; stop 4 used atoms' five Python
-packages, since atoms declares no subsystems. Each answer key was recorded on the task
-before its check was shown. Ratings are the user's; scores are against the sources the
+packages, since atoms declares no subsystems. Each check's answer key (for check 1, its
+sources) was recorded on the task when the check was presented. Ratings are the user's; scores are against the sources the
 tour quoted.
 
 | Stop | Check kind | Score | Rating |
@@ -154,17 +154,20 @@ tour quoted.
 | 4. Subsystems | which package a change lands in (K–P) | 5 of 6 | helpful |
 | 5. Design and code | closing check across all stops: true or false, with a reason (Q1–Q8) | verdicts 8 of 8, reasons 5 of 8 | challenging, but helpful |
 
-**Which rules held.** All five rules in §7 carried to a repository with no shared
-domain:
+**Which rules held.** The rules in §7 carried to a repository with no shared domain:
 
 - Shuffling held: the ownership check no longer gave its answers away.
 - One kind of question per check held, the closing check included. "Mixed" there meant
   mixed across stops, not mixed in kind.
-- Quoted sources held.
+- Quoted sources held. Checking examples against the domain had a weaker test than in
+  beliefs: atoms' examples were file scenarios (a sync client creating a file, an
+  editor save during recovery), checked against the effect contracts before use, and
+  the learner raised no correction.
 - The closing check exposed what the earlier ones missed. Every verdict was right, but
-  three reasons were wrong: that a halt clears itself once the state can be
-  attributed, that recovery never reads the disk, and that a refusal restores every
-  declared path. A refusal keeps another writer's file.
+  three reasons were wrong or incomplete. Q1 cited the rule that a halt after
+  `COMMITTED` never rolls back, not that a halt is never re-run on its own. Q4 held
+  that a refusal restores every declared path, but it keeps another writer's file.
+  Q6 held that recovery never reads the disk, but it decides from fresh observations.
 - Side questions were again as valuable as the checks. They led to most of the drift
   findings below.
 
@@ -178,27 +181,31 @@ domain:
   jargon untranslated.
 - *Every check item is answerable from what the tour presented, and each stop lists
   its sources.* The learner asked whether the closing check was meant to be answerable
-  from the tour's text alone. It was, but the needed lines were spread across five
-  stops and the scoring of earlier checks. Each stop should end with the paths it drew
+  from the tour's text alone. It was meant to be, but the answers were in stops 3 and 5
+  and in the scoring of P3, Q1's in a single line. Each stop should end with the paths it drew
   on, and the closing check should name the stop each item draws on.
 - *Ask for a reason with each verdict.* Verdicts alone would have scored the closing
-  check 8 of 8 and hidden all three misconceptions.
+  check 8 of 8 and hidden all three gaps.
 - *Re-read a source before quoting it at a later stop.* atoms' README lead was
-  rewritten by another session during the tour (atoms-dd5a5e), between stops 1 and 3.
+  rewritten by another session during the tour (atoms-dd5a5e), between stops 1 and 3,
+  and again before the closing check (atoms-783fc4).
 
-**Tours also audit the docs.** Filed in atoms: atoms-dd5a5e (state the problem
-against what a newcomer meets; landed the same day), atoms-783fc4 (the new lead's "as
-one step" reads as atomic visibility), atoms-46cc25 (README layout omits `atoms.chain`;
-the package description and the coordinator docstring lag the code), atoms-c0220c
-(design §12.2 cites §15 for a seam §15 never mentions) and atoms-495445 (an idea: no
-task tracks nodes adopting atoms). The learner's wider point, that dated design specs
+**Tours also audit the docs.** Filed in atoms, with their state on 2026-10-26:
+atoms-dd5a5e (state the problem against what a newcomer meets; done), atoms-783fc4
+(the new lead's "as one step" reads as atomic visibility; rescoped to the recovery
+contract and the role beside nodes, done), atoms-46cc25 (README layout omits
+`atoms.chain`; the package description and the coordinator docstring lag the code;
+done), atoms-c0220c (design §12.2 cites §15 for a seam §15 never mentions; done) and
+atoms-495445 (raised as: no task tracked nodes adopting atoms; rescoped to whether
+Mindful needs atoms-backed execution; open). The learner's wider point, that dated design specs
 and plans should leave project repositories in favour of typed current documents
 (standards, data models, protocols), is recorded on ops-9a11f4 and lore-666ce3.
 
 **Did it meet the question?** Yes. The method transferred without changes to its
-ladder or check kinds, and the four rule changes above are refinements, not
-corrections. After the tour the learner could place behaviour by layer and package
-(7 of 7, 5 of 6) and predict commit, refusal and halt outcomes. What stayed shaky was
+ladder; the closing check became true or false with a reason, and the four rule
+changes above are refinements, not corrections. After the tour the learner could place
+behaviour by layer and package (7 of 7, 5 of 6) and predict commit and halt outcomes
+(P1, P2 and P5 right). Refusal was half right in both P3 and Q4. What stayed shaky was
 the exact reach of each outcome: what a refusal restores, and what clears a halt.
 
 **Recommendation: go.** Write the skill vdocs-c96d1b would scope, carrying the ladder
