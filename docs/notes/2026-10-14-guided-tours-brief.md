@@ -143,8 +143,8 @@ writing it, to see whether the rules generalise beyond beliefs.
 One live tour of atoms, chosen as the repository furthest in domain from beliefs, run
 under the rules in §7. Five stops down the ladder in §2; stop 4 used atoms' five Python
 packages, since atoms declares no subsystems. Each check's answer key (for check 1, its
-sources) was recorded on the task when the check was presented. Ratings are the user's; scores are against the sources the
-tour quoted.
+sources) was recorded on the task when the check was presented. Ratings are the user's;
+scores are against the sources the tour quoted.
 
 | Stop | Check kind | Score | Rating |
 |---|---|---|---|
@@ -160,54 +160,55 @@ tour quoted.
 - One kind of question per check held, the closing check included. "Mixed" there meant
   mixed across stops, not mixed in kind.
 - Quoted sources held. Checking examples against the domain had a weaker test than in
-  beliefs: atoms' examples were file scenarios (a sync client creating a file, an
-  editor save during recovery), checked against the effect contracts before use, and
-  the learner raised no correction.
+  beliefs: atoms' examples were file scenarios (a sync client creating a file, an editor
+  save after a crash, before recovery), checked against the effect contracts before use,
+  and the learner raised no correction.
 - The closing check exposed what the earlier ones missed. Every verdict was right, but
   three reasons were wrong or incomplete. Q1 cited the rule that a halt after
-  `COMMITTED` never rolls back, not that a halt is never re-run on its own. Q4 held
-  that a refusal restores every declared path, but it keeps another writer's file.
-  Q6 held that recovery never reads the disk, but it decides from fresh observations.
+  `COMMITTED` never rolls back, not that a halt is never re-run on its own. Q4 held that
+  a refusal restores every declared path, but it keeps another writer's file. Q6 held
+  that recovery never reads the disk, but it decides from fresh observations.
 - Side questions were again as valuable as the checks. They led to most of the drift
   findings below.
 
 **What changed.**
 
-- *Explain against what the learner knows, not the project's history.* Stop 1
-  quoted atoms' design on "each consumer re-implements ordering, ownership tracking,
-  and rollback … That split is the defect". That wording only makes sense against
-  proto-science's code. The learner had to ask what a consumer, ordering, ownership
-  and the split meant. Grounding an answer in a quoted line does not mean quoting its
-  jargon untranslated.
-- *Every check item is answerable from what the tour presented, and each stop lists
-  its sources.* The learner asked whether the closing check was meant to be answerable
-  from the tour's text alone. It was meant to be, but the answers were in stops 3 and 5
-  and in the scoring of P3, Q1's in a single line. Each stop should end with the paths it drew
-  on, and the closing check should name the stop each item draws on.
+- *Explain against what the learner knows, not the project's history.* Stop 1 quoted
+  atoms' design on "each consumer re-implements ordering, ownership tracking, and
+  rollback … That split is the defect". That wording only makes sense against
+  proto-science's code. The learner had to ask what a consumer, ordering, ownership and
+  the split meant. Grounding an answer in a quoted line does not mean quoting its jargon
+  untranslated.
+- *Every check item is answerable from what the tour presented, and each stop lists its
+  sources.* The learner asked whether the closing check was meant to be answerable from
+  the tour's text alone. It was meant to be, but the answers were in stops 3 and 5 and
+  in the scoring of P3, Q1's in a single line. Each stop should end with the paths it
+  drew on, and the closing check should name the stop each item draws on.
 - *Ask for a reason with each verdict.* Verdicts alone would have scored the closing
   check 8 of 8 and hidden all three gaps.
-- *Re-read a source before quoting it at a later stop.* atoms' README lead was
-  rewritten by another session during the tour (atoms-dd5a5e), between stops 1 and 3,
-  and again before the closing check (atoms-783fc4).
+- *Re-read a source before quoting it at a later stop.* atoms' README lead was rewritten
+  by another session during the tour (atoms-dd5a5e), between stops 1 and 3, and again
+  while the closing check was open (atoms-783fc4).
 
 **Tours also audit the docs.** Filed in atoms, with their state on 2026-10-26:
-atoms-dd5a5e (state the problem against what a newcomer meets; done), atoms-783fc4
-(the new lead's "as one step" reads as atomic visibility; rescoped to the recovery
-contract and the role beside nodes, done), atoms-46cc25 (README layout omits
-`atoms.chain`; the package description and the coordinator docstring lag the code;
-done), atoms-c0220c (design §12.2 cites §15 for a seam §15 never mentions; done) and
-atoms-495445 (raised as: no task tracked nodes adopting atoms; rescoped to whether
-Mindful needs atoms-backed execution; open). The learner's wider point, that dated design specs
-and plans should leave project repositories in favour of typed current documents
-(standards, data models, protocols), is recorded on ops-9a11f4 and lore-666ce3.
+atoms-dd5a5e (state the problem against what a newcomer meets; done), atoms-783fc4 (the
+new lead's "as one step" reads as atomic visibility; widened to the recovery contract
+and the role beside nodes; done), atoms-46cc25 (README layout omits `atoms.chain`; the
+package description and the coordinator docstring lag the code; done), atoms-c0220c
+(design §12.2 cites §15 for a seam §15 never mentions; done) and atoms-495445 (raised
+as: no task tracked nodes adopting atoms; rescoped to whether Mindful needs atoms-backed
+execution; open). The learner's wider point, that dated design specs and plans should
+leave project repositories in favour of typed current documents (standards, data models,
+protocols), is recorded on ops-9a11f4 and lore-666ce3.
 
-**Did it meet the question?** Yes. The method transferred without changes to its
-ladder; the closing check became true or false with a reason, and the four rule
-changes above are refinements, not corrections. After the tour the learner could place
-behaviour by layer and package (7 of 7, 5 of 6) and predict commit and halt outcomes
-(P1, P2 and P5 right). Refusal was half right in both P3 and Q4. What stayed shaky was
-the exact reach of each outcome: what a refusal restores, and what clears a halt.
+**Did it meet the question?** Yes. The method transferred without changes to its ladder;
+the closing check became true or false with a reason, and the four rule changes above
+are refinements, not corrections. After the tour the learner could place behaviour by
+layer and package (7 of 7, 5 of 6) and predict commit, halt and crash-rollback outcomes
+(P1, P2 and P5 right; P4 half right). Refusal was half right in both P3 and Q4. What
+stayed shaky was the exact reach of each outcome: what a refusal restores, and what
+clears a halt.
 
-**Recommendation: go.** Write the skill vdocs-c96d1b would scope, carrying the ladder
-in §2, the check kinds and rules in §7 with the four changes above, and the drift-filing
+**Recommendation: go.** Write the skill vdocs-c96d1b would scope, carrying the ladder in
+§2, the check kinds and rules in §7 with the four changes above, and the drift-filing
 step.
