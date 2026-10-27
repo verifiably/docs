@@ -1,16 +1,40 @@
 ---
 id: vdocs-c96d1b
 title: Guided tours of the ecosystem with understanding checks
-status: idea
+status: todo
 priority: 2
+size: s
+complexity: mid
+process: direct
 created: 2026-10-13T23:17:11Z
-updated: 2026-10-27T01:41:51Z
+updated: 2026-10-27T01:51:16Z
 depends: [vdocs-9ca77b, vdocs-e4318e]
 parent: vdocs-d2d5ed
 tags: [quick-add]
 source: "mindful:thought:f8b1c13fb4502058974da40ef793bc17"
 agent: claude-code/claude-opus-5-5
+origin: mixed
 ---
+
+## Why
+
+Turn the two completed live-tour pilots into a reusable personal learning skill. The beliefs pilot (vdocs-9ca77b) established the check types; the atoms pilot (vdocs-e4318e) showed the method carries across domains and refined its rules. [ref:brief] sections 7 and 8 are the evidence and acceptance input, at revision 1458f7a (merged in 61bc247). This supports writing the method now; it does not establish long-term retention or effectiveness for other learners.
+
+## Done
+
+- A small guided-tour skill prototype is written in a vdocs worktree at skills/guided-tour/SKILL.md. It generates each live tour from current sources rather than storing repository-specific lessons or answer keys. Keep the existing personal-first scope; global installation, distribution and polishing for other users are separate decisions.
+- It starts from the learner's chosen repository and existing knowledge, leads with the ecosystem goal, and follows ecosystem -> layer -> repository -> subsystem -> authority and code. If a repository declares no subsystems, use its observed package structure and state that distinction, as the atoms pilot did.
+- At each stop it re-reads the sources, explains unfamiliar terms without relying on project history, lists source paths, and presents a check whose answers are supported by material already presented. Ground scoring in quoted source lines and validate examples against the domain. Shuffle items, keep one question kind per check, leave room for source-grounded side questions, and request a brief usefulness rating.
+- Include explain-back, ownership, prediction and placement checks as appropriate. Finish with one kind of check drawing across stops, name the source stop for each item, and require reasons with verdicts so correct guesses do not hide misconceptions. Report verdict and reasoning gaps separately.
+- Close with a short distillation of the learner's model, corrected misconceptions and remaining gaps in the conversation. Persistent storage of the distillation remains the learner's choice; do not assume a Mindful write, task or new note. File observed documentation drift in its owning project using that project's task conventions, after checking for duplicates.
+- Validate skill structure with the authoring workflow's declared validator and exercise representative tour/check/scoring scenarios against the brief's observed failures: ordered answers giving away ownership; jargon requiring unpresented history; an item unsupported by presented text; correct verdict with wrong reason; a changed source between stops. Record the outcomes and any limits. Run the repository's declared checks. A third full learner pilot is not a prerequisite to this prototype.
+- No written tour collection, atlas tooling, autonomy tuning, fixed quiz bank or deployment changes.
+
+## Where to look
+
+Read [ref:brief] sections 2, 7 and 8 first. Sections 2 and 5 retain historical observations and open questions, not current repository facts: resolve current layout and authority from overview.md, README.md, family.toml and each toured repository's identity.toml, guides and code. Use the skill-authoring instructions in force when implementing. The method and verification are established, so process is direct; size s, complexity mid covers bounded authoring and behavioral validation. Keep priority 2 and the existing parent and resolved pilot dependencies.
+
+## Original capture
 
 Walk the user through the codebases and systems at several scales (a guided, multiscale tour), then check understanding and distill what was learned (self-assessment). Personal learning first: work it in a vdocs worktree; if it proves useful, polish it into vdocs, or elsewhere, later.
 
@@ -18,7 +42,7 @@ Source: mindful:thought:f8b1c13fb4502058974da40ef793bc17
 
 ## References
 
-- brief (input, required, kind=brief): docs/notes/2026-10-14-guided-tours-brief.md — first pilot evidence and rules for the second pilot; read before deciding whether to write a skill
+- brief (input, required, kind=brief): docs/notes/2026-10-14-guided-tours-brief.md — completed pilot evidence and the ladder, check rules and refinements to carry into the skill
 
 ## Notes
 
