@@ -270,7 +270,7 @@ The state column is a snapshot as of 2026-10-24. Each repository is the
 authority for its own state: the
 [atoms roadmap](https://github.com/verifiably/atoms/blob/main/docs/plans/README.md#status),
 the linked nodes and autonomy READMEs, the kernel's
-[adoption ledger's current-state summary](https://github.com/verifiably/beliefs/blob/main/docs/designs/2026-08-03-redesign-adoption-ledger.md#current-state-2026-10-27),
+[adoption ledger's current-state summary](https://github.com/verifiably/beliefs/blob/main/docs/designs/2026-08-03-redesign-adoption-ledger.md#current-state-2026-10-28),
 and science's completed
 [coordination task](https://github.com/verifiably/science/blob/main/tasks/sci-f95f8b.md)
 and [first sharing milestone](https://github.com/verifiably/science/blob/main/tasks/sci-13050a.md).
