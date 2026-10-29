@@ -8,7 +8,7 @@ complexity: mid
 process: direct
 owner: feat/guided-tour
 created: 2026-10-13T23:17:11Z
-updated: 2026-10-29T00:29:35Z
+updated: 2026-10-29T00:30:04Z
 started: 2026-10-29T00:10:06Z
 completed: 2026-10-29T00:29:35Z
 closed: 2026-10-29T00:29:35Z
@@ -85,3 +85,4 @@ Source: mindful:thought:f8b1c13fb4502058974da40ef793bc17
   provenance: {"harness_session":"codex:01a184fc-b1c9-7750-a00f-5ba24a94a92a","harness_session_source":"CODEX_THREAD_ID"}
 - 2026-10-29T00:29:35Z (feat/guided-tour): Implemented guided-tour personal skill and README discovery entry in 3b0e3bf. Validator and repository checks pass with worktree sibling-link skips; five cases across five guided samples pass, independent final review accepts with no findings. Evidence and scope ruling attached; closing session integrates locally and verifies sibling links before cleanup.
   provenance: {"harness_session":"codex:01a184fc-b1c9-7750-a00f-5ba24a94a92a","harness_session_source":"CODEX_THREAD_ID"}
+- 2026-10-29T00:30:04Z (main): retained: {"host":"titan","kind":"worktree","path":".worktrees/vdocs-c96d1b-guided-tour","state":"released","verification":"verified","purpose":"Fast-forward merged into main at 6ec132d; just check and just test passed from main with no skipped sibling links. No ignored files, submodules, plan workspace or host pointers found; tt-report ran. Worktree and merged branch removed; all evidence remains in task attachments.","next_owner":"none","cleanup_trigger":"none"}
