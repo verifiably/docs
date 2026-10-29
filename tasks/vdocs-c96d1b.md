@@ -6,9 +6,9 @@ priority: 2
 size: s
 complexity: mid
 process: direct
-owner: main
+owner: feat/guided-tour
 created: 2026-10-13T23:17:11Z
-updated: 2026-10-29T00:19:30Z
+updated: 2026-10-29T00:19:38Z
 started: 2026-10-29T00:10:06Z
 depends: [vdocs-9ca77b, vdocs-e4318e]
 parent: vdocs-d2d5ed
@@ -60,4 +60,6 @@ Source: mindful:thought:f8b1c13fb4502058974da40ef793bc17
 - 2026-10-29T00:10:56Z (main): parked (waiting on user, decision): User: authorize the one-anchor repair in overview.md in place; agent then commits that repair separately, commits the task record, creates and hydrates .worktrees/vdocs-c96d1b-guided-tour, and implements the scoped skill. Start-record commit is blocked by the committed #current-state-2026-10-27 anchor; current target heading is 2026-10-28. No worktree, scratch directory, evidence copy, or background process was created.
   provenance: {"harness_session":"codex:01a184fc-b1c9-7750-a00f-5ba24a94a92a","harness_session_source":"CODEX_THREAD_ID"}
 - 2026-10-29T00:19:30Z (main): resumed
+  provenance: {"harness_session":"codex:01a184fc-b1c9-7750-a00f-5ba24a94a92a","harness_session_source":"CODEX_THREAD_ID"}
+- 2026-10-29T00:19:38Z (feat/guided-tour): resumed
   provenance: {"harness_session":"codex:01a184fc-b1c9-7750-a00f-5ba24a94a92a","harness_session_source":"CODEX_THREAD_ID"}
