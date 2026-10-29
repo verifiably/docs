@@ -8,7 +8,7 @@ complexity: mid
 process: direct
 owner: feat/guided-tour
 created: 2026-10-13T23:17:11Z
-updated: 2026-10-29T00:20:55Z
+updated: 2026-10-29T00:26:21Z
 started: 2026-10-29T00:10:06Z
 depends: [vdocs-9ca77b, vdocs-e4318e]
 parent: vdocs-d2d5ed
@@ -65,3 +65,4 @@ Source: mindful:thought:f8b1c13fb4502058974da40ef793bc17
   provenance: {"harness_session":"codex:01a184fc-b1c9-7750-a00f-5ba24a94a92a","harness_session_source":"CODEX_THREAD_ID"}
 - 2026-10-29T00:20:10Z (feat/guided-tour): Direct implementation in .worktrees/vdocs-c96d1b-guided-tour on feat/guided-tour. just setup completed (declared no-op). Baseline just test exited 0; link checker reports no test count and skips atoms, autonomy, beliefs, nodes and science because siblings are absent beside the worktree. This is partial link verification, not a fully verified baseline; main-checkout checks will cover sibling links. Scope: one self-contained skills/guided-tour/SKILL.md, a README discovery entry, and task-attached behavioral evidence. No runtime callers, exports, dependencies or deployment changes.
 - 2026-10-29T00:20:55Z (feat/guided-tour): Created task scratch on titan at $WORK_ROOT/vdocs/vdocs-c96d1b/ for synthetic behavioral fixtures, prompts and returned evaluation evidence. Owner task:vdocs-c96d1b; contents mutable, not yet checkpointed.
+- 2026-10-29T00:26:21Z (feat/guided-tour): Behavioral validation: five fresh control and five fresh skill-guided samples (codex/gpt-6.1-sol, medium), each exercising five synthetic fragments. Ownership shuffling improved 2/5 to 5/5 and closing per-item source-stop labels 0/5 to 5/5; all treatment cases passed. Other core behaviors already passed controls. Portable scenario substitutes __SOURCE__ at dispatch with /mnt/ssd3/work/vdocs/vdocs-c96d1b/current-source.md; that one substitution reconstructs the raw run prompt exactly. Raw prompt is a regenerable run input; retain portable scenario and fixture as task attachments. No third learner pilot or long-term learning claim.
