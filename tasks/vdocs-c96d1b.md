@@ -8,7 +8,7 @@ complexity: mid
 process: direct
 owner: feat/guided-tour
 created: 2026-10-13T23:17:11Z
-updated: 2026-10-29T00:26:25Z
+updated: 2026-10-29T00:26:26Z
 started: 2026-10-29T00:10:06Z
 depends: [vdocs-9ca77b, vdocs-e4318e]
 parent: vdocs-d2d5ed
@@ -70,3 +70,4 @@ Source: mindful:thought:f8b1c13fb4502058974da40ef793bc17
 - 2026-10-29T00:26:23Z (feat/guided-tour): attached: current-source.md (396 bytes): Synthetic current source for the changed-source scenario
 - 2026-10-29T00:26:24Z (feat/guided-tour): attached: rubric.md (2099 bytes): Predeclared manual behavioral rubric and authoring checklist
 - 2026-10-29T00:26:24Z (feat/guided-tour): attached: baseline-results.md (3204 bytes): Five control samples: observations, failure counts and excerpts
+- 2026-10-29T00:26:25Z (feat/guided-tour): attached: guided-results.md (3253 bytes): Five skill-guided samples: outcomes, excerpts and verification limits
