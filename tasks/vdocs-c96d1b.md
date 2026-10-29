@@ -8,7 +8,7 @@ complexity: mid
 process: direct
 owner: feat/guided-tour
 created: 2026-10-13T23:17:11Z
-updated: 2026-10-29T00:26:23Z
+updated: 2026-10-29T00:26:24Z
 started: 2026-10-29T00:10:06Z
 depends: [vdocs-9ca77b, vdocs-e4318e]
 parent: vdocs-d2d5ed
@@ -68,3 +68,4 @@ Source: mindful:thought:f8b1c13fb4502058974da40ef793bc17
 - 2026-10-29T00:26:21Z (feat/guided-tour): Behavioral validation: five fresh control and five fresh skill-guided samples (codex/gpt-6.1-sol, medium), each exercising five synthetic fragments. Ownership shuffling improved 2/5 to 5/5 and closing per-item source-stop labels 0/5 to 5/5; all treatment cases passed. Other core behaviors already passed controls. Portable scenario substitutes __SOURCE__ at dispatch with /mnt/ssd3/work/vdocs/vdocs-c96d1b/current-source.md; that one substitution reconstructs the raw run prompt exactly. Raw prompt is a regenerable run input; retain portable scenario and fixture as task attachments. No third learner pilot or long-term learning claim.
 - 2026-10-29T00:26:22Z (feat/guided-tour): attached: scenario-portable.md (2587 bytes): Behavioral scenario used in both arms; replace __SOURCE__ using the dispatch mapping in task notes
 - 2026-10-29T00:26:23Z (feat/guided-tour): attached: current-source.md (396 bytes): Synthetic current source for the changed-source scenario
+- 2026-10-29T00:26:24Z (feat/guided-tour): attached: rubric.md (2099 bytes): Predeclared manual behavioral rubric and authoring checklist
