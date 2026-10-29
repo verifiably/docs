@@ -8,7 +8,7 @@ complexity: mid
 process: direct
 owner: feat/guided-tour
 created: 2026-10-13T23:17:11Z
-updated: 2026-10-29T00:29:12Z
+updated: 2026-10-29T00:29:33Z
 started: 2026-10-29T00:10:06Z
 depends: [vdocs-9ca77b, vdocs-e4318e]
 parent: vdocs-d2d5ed
@@ -77,3 +77,4 @@ Source: mindful:thought:f8b1c13fb4502058974da40ef793bc17
 - 2026-10-29T00:28:46Z (feat/guided-tour): attached: review-ledger.md (1157 bytes): Round-1 review disposition, scope ruling and no deferred minors
 - 2026-10-29T00:29:12Z (feat/guided-tour): Verification complete for candidate: validator, just test-fast, just check and diff whitespace check pass; independent review accepts without findings. Behavioral pack is 5 cases x 5 samples per arm, with all treatment cases passing. Raw scenario SHA-256 b59eac409dfc75e842199c601cbf66e686844b1aff241873ccebbfe0657a422c; exact reconstruction is scenario-portable.md with the one __SOURCE__ substitution recorded above. Closing session will locally merge the reviewed branch into main, verify all sibling links there, and remove its own worktree and regenerable scratch after attachment verification.
   provenance: {"harness_session":"codex:01a184fc-b1c9-7750-a00f-5ba24a94a92a","harness_session_source":"CODEX_THREAD_ID"}
+- 2026-10-29T00:29:33Z (feat/guided-tour): retained: {"host":"titan","kind":"scratch","path":"$WORK_ROOT/vdocs/vdocs-c96d1b/","state":"released","verification":"verified","purpose":"Seven evidence files preserved as listed task attachments and matched by SHA-256; raw scenario verified byte-for-byte regenerable from attached portable scenario and recorded path mapping. Removed redundant copies and empty scratch directory.","next_owner":"none","cleanup_trigger":"none"}
