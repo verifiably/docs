@@ -1,15 +1,17 @@
 ---
 id: vdocs-c96d1b
 title: Guided tours of the ecosystem with understanding checks
-status: doing
+status: done
 priority: 2
 size: s
 complexity: mid
 process: direct
 owner: feat/guided-tour
 created: 2026-10-13T23:17:11Z
-updated: 2026-10-29T00:29:34Z
+updated: 2026-10-29T00:29:35Z
 started: 2026-10-29T00:10:06Z
+completed: 2026-10-29T00:29:35Z
+closed: 2026-10-29T00:29:35Z
 depends: [vdocs-9ca77b, vdocs-e4318e]
 parent: vdocs-d2d5ed
 tags: [quick-add]
@@ -79,3 +81,7 @@ Source: mindful:thought:f8b1c13fb4502058974da40ef793bc17
   provenance: {"harness_session":"codex:01a184fc-b1c9-7750-a00f-5ba24a94a92a","harness_session_source":"CODEX_THREAD_ID"}
 - 2026-10-29T00:29:33Z (feat/guided-tour): retained: {"host":"titan","kind":"scratch","path":"$WORK_ROOT/vdocs/vdocs-c96d1b/","state":"released","verification":"verified","purpose":"Seven evidence files preserved as listed task attachments and matched by SHA-256; raw scenario verified byte-for-byte regenerable from attached portable scenario and recorded path mapping. Removed redundant copies and empty scratch directory.","next_owner":"none","cleanup_trigger":"none"}
 - 2026-10-29T00:29:34Z (feat/guided-tour): retained: {"host":"titan","kind":"worktree","path":".worktrees/vdocs-c96d1b-guided-tour","state":"kept","verification":"verified","purpose":"Reviewed feat/guided-tour branch awaiting immediate local integration and main-checkout verification in this turn; evidence attached to task.","next_owner":"session:codex:01a184fc-b1c9-7750-a00f-5ba24a94a92a","cleanup_trigger":"Local merge into main, passing main-checkout checks, and removal checks in this turn"}
+- 2026-10-29T00:29:35Z (feat/guided-tour): done
+  provenance: {"harness_session":"codex:01a184fc-b1c9-7750-a00f-5ba24a94a92a","harness_session_source":"CODEX_THREAD_ID"}
+- 2026-10-29T00:29:35Z (feat/guided-tour): Implemented guided-tour personal skill and README discovery entry in 3b0e3bf. Validator and repository checks pass with worktree sibling-link skips; five cases across five guided samples pass, independent final review accepts with no findings. Evidence and scope ruling attached; closing session integrates locally and verifies sibling links before cleanup.
+  provenance: {"harness_session":"codex:01a184fc-b1c9-7750-a00f-5ba24a94a92a","harness_session_source":"CODEX_THREAD_ID"}
