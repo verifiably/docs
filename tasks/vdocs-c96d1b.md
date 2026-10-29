@@ -1,13 +1,15 @@
 ---
 id: vdocs-c96d1b
 title: Guided tours of the ecosystem with understanding checks
-status: todo
+status: doing
 priority: 2
 size: s
 complexity: mid
 process: direct
+owner: main
 created: 2026-10-13T23:17:11Z
-updated: 2026-10-27T01:51:34Z
+updated: 2026-10-29T00:19:30Z
+started: 2026-10-29T00:10:06Z
 depends: [vdocs-9ca77b, vdocs-e4318e]
 parent: vdocs-d2d5ed
 tags: [quick-add]
@@ -53,3 +55,9 @@ Source: mindful:thought:f8b1c13fb4502058974da40ef793bc17
 - 2026-10-27T01:41:51Z (main): second pilot (vdocs-e4318e, atoms) done: go for the skill. The §7 rules carried to a repository with no shared domain; four refinements: explain against what the learner knows, not project history; every check answerable from presented text, with sources listed per stop; ask for a reason with each verdict (closing check: verdicts 8/8, reasons 5/8); re-read sources between stops. Result in docs/notes/2026-10-14-guided-tours-brief.md §8.
 - 2026-10-27T01:51:34Z (main): scope: scoped; promoted the existing idea to todo, P2/s/mid/direct for a personal guided-tour skill prototype in a vdocs worktree; method and behavioral checks are established by both completed pilots (vdocs-9ca77b, vdocs-e4318e), brief revision 1458f7a merged in 61bc247, and the current ecosystem map/identity. Preserved the original capture, source, parent and dependencies; refreshed the existing brief reference; no duplicate tour task or attached draft spec found in open-task/document searches, and no new research, goal or handoff edit is needed. Distillation defaults to the conversation; persistent destination remains a learner choice, and global installation/distribution and autonomy tuning are outside this task. origin: filing-event stage unavailable (no creation occurrence or harness-session stamp in the record; cannot bind a filing call); older-request stage not applicable (no origin_session recorded). Canonical mindful --json show thought:f8b1c13fb4502058974da40ef793bc17 succeeded and attributes the learning request to the human: 'Teach me / walk through codebases and systems', 'Guided tour ?', 'Multiscale?', and self-assessment/distillation. Corrected current origin to mixed because that user request is retained alongside the agents' skill-prototype recommendation in brief sections 7-8 and this scoped implementation/verification work; this does not claim a matched filing transcript. Revalidated immediately before editing: idea, updated 2026-10-27T01:41:51Z unchanged, no live claim. brief: docs/notes/2026-10-14-guided-tours-brief.md
   provenance: {"harness_session":"codex:01a17b0b-6267-79e2-a182-047df07dba17","harness_session_source":"CODEX_THREAD_ID"}
+- 2026-10-29T00:10:06Z (main): started
+  provenance: {"harness_session":"codex:01a184fc-b1c9-7750-a00f-5ba24a94a92a","harness_session_source":"CODEX_THREAD_ID"}
+- 2026-10-29T00:10:56Z (main): parked (waiting on user, decision): User: authorize the one-anchor repair in overview.md in place; agent then commits that repair separately, commits the task record, creates and hydrates .worktrees/vdocs-c96d1b-guided-tour, and implements the scoped skill. Start-record commit is blocked by the committed #current-state-2026-10-27 anchor; current target heading is 2026-10-28. No worktree, scratch directory, evidence copy, or background process was created.
+  provenance: {"harness_session":"codex:01a184fc-b1c9-7750-a00f-5ba24a94a92a","harness_session_source":"CODEX_THREAD_ID"}
+- 2026-10-29T00:19:30Z (main): resumed
+  provenance: {"harness_session":"codex:01a184fc-b1c9-7750-a00f-5ba24a94a92a","harness_session_source":"CODEX_THREAD_ID"}
