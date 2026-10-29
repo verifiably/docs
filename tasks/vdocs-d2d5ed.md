@@ -3,8 +3,10 @@ id: vdocs-d2d5ed
 title: Learn the ecosystem through guided tours
 status: todo
 priority: 2
+complexity: low
+process: direct
 created: 2026-10-14T15:10:16Z
-updated: 2026-10-14T15:10:17Z
+updated: 2026-10-29T00:30:04Z
 depends: []
 tags: [docs]
 source: docs/notes/2026-10-14-guided-tours-brief.md
