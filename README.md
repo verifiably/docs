@@ -19,6 +19,8 @@ sibling repositories when they are checked out beside this one.
 - `family.toml` — the verifiably family: its summary, members and README contract,
   rendered into every member's guides by ops-docs.
 - `templates/README.md` — the README a member starts from.
+- [Guided-tour skill](skills/guided-tour/SKILL.md) — a personal prototype for live
+  repository tours with understanding checks; not installed globally.
 - `tools/` — the link checker, and tooling vendored from ops.
 - `tasks/` — task records, managed with the `tasks` CLI.
 
