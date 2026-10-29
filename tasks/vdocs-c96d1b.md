@@ -8,7 +8,7 @@ complexity: mid
 process: direct
 owner: feat/guided-tour
 created: 2026-10-13T23:17:11Z
-updated: 2026-10-29T00:19:38Z
+updated: 2026-10-29T00:20:10Z
 started: 2026-10-29T00:10:06Z
 depends: [vdocs-9ca77b, vdocs-e4318e]
 parent: vdocs-d2d5ed
@@ -63,3 +63,4 @@ Source: mindful:thought:f8b1c13fb4502058974da40ef793bc17
   provenance: {"harness_session":"codex:01a184fc-b1c9-7750-a00f-5ba24a94a92a","harness_session_source":"CODEX_THREAD_ID"}
 - 2026-10-29T00:19:38Z (feat/guided-tour): resumed
   provenance: {"harness_session":"codex:01a184fc-b1c9-7750-a00f-5ba24a94a92a","harness_session_source":"CODEX_THREAD_ID"}
+- 2026-10-29T00:20:10Z (feat/guided-tour): Direct implementation in .worktrees/vdocs-c96d1b-guided-tour on feat/guided-tour. just setup completed (declared no-op). Baseline just test exited 0; link checker reports no test count and skips atoms, autonomy, beliefs, nodes and science because siblings are absent beside the worktree. This is partial link verification, not a fully verified baseline; main-checkout checks will cover sibling links. Scope: one self-contained skills/guided-tour/SKILL.md, a README discovery entry, and task-attached behavioral evidence. No runtime callers, exports, dependencies or deployment changes.
