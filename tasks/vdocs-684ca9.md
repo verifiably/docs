@@ -8,7 +8,7 @@ complexity: low
 process: direct
 owner: main
 created: 2026-11-03T05:12:37Z
-updated: 2026-11-04T15:49:01Z
+updated: 2026-11-04T15:49:02Z
 started: 2026-11-04T15:44:30Z
 depends: [beliefs-a92cb7]
 tags: [docs]
@@ -27,3 +27,4 @@ Removed beliefs paths (now in the private records repository, no public URL), un
 - 2026-11-04T15:44:39Z (main): Direct documentation repair: existing task supplies public replacement paths; beliefs-a92cb7 is done. Scope is README.md and overview.md, including the two science task URLs now held outside the public tree. Existing link checker and hooks stay unchanged. The task-only commit failed in hook-pre-commit on the same 25 missing targets; awaiting explicit work-in-place permission under the tasks skill record-commit rule. Planned replacements use beliefs docs/guide.md, records.md, contracts.md, writes.md, development.md and glossary.md; historical designs without public counterparts lose their links and surrounding claims are qualified. No design or implementation plan is needed.
 - 2026-11-04T15:47:17Z (main): User explicitly approved repairing README.md and overview.md in place and committing with hooks enabled (this session). Replaced all 25 failing link occurrences with current public references or prose where the authority is private. Preserved the recorded scientific directions and the dated 2026-10-24 layer snapshot; qualified its historical cut reference. Updated the adjacent retired conformance-cut description from current beliefs docs/development.md. Rejected weakening/skipping the checker or linking private records: these would conceal broken public navigation. Verification: just test-fast and just hook-pre-push both exit 0, with no skipped-sibling warnings; the latter includes ops-check, ops-docs check, link checker, tasks check, and committed family check. git diff --check exits 0. Documentation-only change, no new runner tests; the link checker reports no numeric test count. No worktree or task scratch created.
 - 2026-11-04T15:49:01Z (main): review: impl round 1 — verdict: accept; findings: none; reviewer: codex/gpt-6.1-sol
+- 2026-11-04T15:49:02Z (main): attached: link-repair-review-report.md (1544 bytes): Independent read-only review of 2e77a9c: accepted, no actionable findings
