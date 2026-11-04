@@ -1,15 +1,17 @@
 ---
 id: vdocs-684ca9
 title: Repoint links to beliefs's archived documents
-status: doing
+status: done
 priority: 2
 size: s
 complexity: low
 process: direct
 owner: main
 created: 2026-11-03T05:12:37Z
-updated: 2026-11-04T15:49:18Z
+updated: 2026-11-04T15:49:19Z
 started: 2026-11-04T15:44:30Z
+completed: 2026-11-04T15:49:19Z
+closed: 2026-11-04T15:49:19Z
 depends: [beliefs-a92cb7]
 tags: [docs]
 source: beliefs-a92cb7
@@ -29,3 +31,7 @@ Removed beliefs paths (now in the private records repository, no public URL), un
 - 2026-11-04T15:49:01Z (main): review: impl round 1 — verdict: accept; findings: none; reviewer: codex/gpt-6.1-sol
 - 2026-11-04T15:49:02Z (main): attached: link-repair-review-report.md (1544 bytes): Independent read-only review of 2e77a9c: accepted, no actionable findings
 - 2026-11-04T15:49:18Z (main): Closeout accounting: repair commit 2e77a9c is integrated directly on main under the user-approved in-place exception. No branch left unmerged, no new worktree, no task scratch and no off-tree retained evidence on any host. Review is attached as link-repair-review-report.md (1544 bytes), verified present and nonempty. Existing ignored .codex/ and .worktrees entry were not changed. No surviving session processes (host-load --section session: nothing left running). No push or external write, no CI or GitHub publication check; targets and anchors verified against local siblings, and replacement beliefs/science paths also exist in their HEAD commits. Final gates: just test-fast, just hook-pre-push and git diff --check exit 0. Link checker inventory is 9 Markdown files and 32 sibling link occurrences; it emits no numeric test-case count. No new tests for this documentation-only repair. Broader ecosystem audit and sibling documentation repairs deliberately excluded; review agrees with that scope.
+- 2026-11-04T15:49:19Z (main): done
+  provenance: {"harness_session":"codex:01a1a739-eec0-7a73-acb2-01dfd3ca9423","harness_session_source":"CODEX_THREAD_ID"}
+- 2026-11-04T15:49:19Z (main): Fixed all 25 broken link occurrences in README.md and overview.md; current public references and adjacent descriptions verified, independent review accepted, commit and full local pre-push gates pass. Integrated on main as 2e77a9c; no push attempted. Details and verification limits in closeout note and attached review.
+  provenance: {"harness_session":"codex:01a1a739-eec0-7a73-acb2-01dfd3ca9423","harness_session_source":"CODEX_THREAD_ID"}
