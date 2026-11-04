@@ -128,8 +128,8 @@ what we believe.
 ## One building block, start to finish
 
 The clearest way to meet the machinery is to follow one block through it. This
-is a real run — the mm30 reproduction, repeated after each major change
-([record §3 and §10](https://github.com/verifiably/beliefs/blob/main/docs/designs/2026-09-05-mm30-reproduction.md#3-the-path)).
+is a real run — the mm30 reproduction
+([worked walk](https://github.com/verifiably/beliefs/blob/main/docs/guide.md#from-held-data-to-a-belief)).
 Terms in **bold** are the record types the rest of the guide explains.
 
 1. **Write the question down precisely.** "Does disease stage progression
@@ -184,21 +184,21 @@ proposition ◀──assesses── assessment ──derived from──▶ run �
 
 ## The main ideas, grouped
 
-Each term links to the page that explains it; the [glossary](https://github.com/verifiably/beliefs/blob/main/docs/guide/glossary.md) has
+Each term links to the page that explains it; the [glossary](https://github.com/verifiably/beliefs/blob/main/docs/glossary.md) has
 one-line definitions.
 
 | Question | Records and ideas | Explained in |
 |---|---|---|
-| What do we claim? | **proposition** (a typed claim), **composite** (a structure over claims, such as a causal diagram), **source assertion** (what a paper said) | [Claims and belief](https://github.com/verifiably/beliefs/blob/main/docs/guide/claims-and-belief.md) |
-| What data do we have? | **dataset**, **holdings observation**, *held* versus *declared* | [Foundations](https://github.com/verifiably/beliefs/blob/main/docs/guide/foundations.md#the-epistemic-invariant) |
-| What did we do? | **analysis spec**, **run**, **verification**, **assessment** | [Computation and reproducibility](https://github.com/verifiably/beliefs/blob/main/docs/guide/computation-and-reproducibility.md) |
-| What do we conclude? | **belief**, calculated on request under a named policy | [Claims and belief](https://github.com/verifiably/beliefs/blob/main/docs/guide/claims-and-belief.md#a-belief-is-a-reproducible-view) |
-| How do we change our minds? | **supersession** (a better version), **retraction** (a withdrawal), both additive | [Identity, world, and change](https://github.com/verifiably/beliefs/blob/main/docs/guide/identity-world-and-change.md#correction-is-additive) |
-| Where do records live? | **corpus** (one collection), **world** (every admitted corpus), **epoch** (a frozen index of the world) | [Identity, world, and change](https://github.com/verifiably/beliefs/blob/main/docs/guide/identity-world-and-change.md) |
-| What gives records meaning? | **contracts** (base and domain), compiled into a **profile** | [Foundations](https://github.com/verifiably/beliefs/blob/main/docs/guide/foundations.md#contracts-compile-into-profiles) |
-| How does anything get written? | **permits**, **writer sessions**, **operations** and their **act reports** | [Writes, operations, and publication](https://github.com/verifiably/beliefs/blob/main/docs/guide/writes-operations-and-publication.md) |
-| How is work organised and shared? | **views** (saved queries: project, question, hypothesis), **coordination records** (task, decision, note), **publication** | [Foundations](https://github.com/verifiably/beliefs/blob/main/docs/guide/foundations.md#views-and-coordination-are-governed-not-kernel), [Writes, operations, and publication](https://github.com/verifiably/beliefs/blob/main/docs/guide/writes-operations-and-publication.md#publishing-a-view) |
-| How do we know the code does what the designs say? | **guarantee rows**, **conformance cuts**, sabotage-tested checks | [Contracts and adoption](https://github.com/verifiably/beliefs/blob/main/docs/guide/contracts-and-adoption.md) |
+| What do we claim? | **proposition** (a typed claim), **composite** (a structure over claims, such as a causal diagram), **source assertion** (what a paper said) | [Claims and belief](https://github.com/verifiably/beliefs/blob/main/docs/guide.md#claims-and-belief) |
+| What data do we have? | **dataset**, **holdings observation**, *held* versus *declared* | [Datasets, sources and holdings](https://github.com/verifiably/beliefs/blob/main/docs/records.md#datasets-sources-and-holdings) |
+| What did we do? | **analysis spec**, **run**, **verification**, **assessment** | [Runs and reproducibility](https://github.com/verifiably/beliefs/blob/main/docs/guide.md#runs-and-reproducibility) |
+| What do we conclude? | **belief**, calculated on request under a named policy | [Beliefs](https://github.com/verifiably/beliefs/blob/main/docs/records.md#beliefs) |
+| How do we change our minds? | **supersession** (a better version), **retraction** (a withdrawal), both additive | [Worlds, identity and change](https://github.com/verifiably/beliefs/blob/main/docs/guide.md#worlds-identity-and-change) |
+| Where do records live? | **corpus** (one collection), **world** (every admitted corpus), **epoch** (a frozen index of the world) | [Worlds, identity and change](https://github.com/verifiably/beliefs/blob/main/docs/guide.md#worlds-identity-and-change) |
+| What gives records meaning? | **contracts** (base and domain), compiled into a **profile** | [Profiles](https://github.com/verifiably/beliefs/blob/main/docs/contracts.md#profiles) |
+| How does anything get written? | **permits**, **writer sessions**, **operations** and their **act reports** | [Writes](https://github.com/verifiably/beliefs/blob/main/docs/writes.md) |
+| How is work organised and shared? | **views** (saved queries: project, question, hypothesis), **coordination records** (task, decision, note), **publication** | [Worlds, identity and change](https://github.com/verifiably/beliefs/blob/main/docs/guide.md#worlds-identity-and-change), [Coordination contract](https://github.com/verifiably/beliefs/blob/main/docs/contracts.md#coordination-contract), [Publication](https://github.com/verifiably/beliefs/blob/main/docs/writes.md#publication) |
+| How do we check the implementation? | Unit, integration and acceptance tests | [Development](https://github.com/verifiably/beliefs/blob/main/docs/development.md#gates-and-focused-runs) |
 
 ## Principles that recur
 
@@ -233,8 +233,7 @@ of the goal. Three directions matter for reading the rest of the guide:
   calculation gives every checked, independent assessment one vote. The
   quantities it would need to weigh them — what was estimated, on what scale,
   with what uncertainty — are already recorded as typed values. The weighting
-  policy itself is the next design
-  ([open question](https://github.com/verifiably/beliefs/blob/main/docs/guide/open-questions.md#claims-and-belief)).
+  policy itself remains to be designed.
 - **Comparing models.** A **composite** records a structure over several claims,
   such as a causal diagram, and reads each member's belief. That lets the
   evidence for one structure be set beside another's; how plausibility should be
@@ -245,7 +244,7 @@ of the goal. Three directions matter for reading the rest of the guide:
   well-grounded methods — statistical, information-theoretic, unbiased
   detectors — with as few human or AI decisions as possible in the early steps,
   and then weigh one model or several by what is seen. This is a direction, not
-  yet a design ([open question](https://github.com/verifiably/beliefs/blob/main/docs/guide/open-questions.md#foundations)).
+  yet a design.
 
 Finding gaps is served above the kernel: the daily surface derives a work queue
 from the records, and the autonomy layer's priority function will choose what
@@ -269,14 +268,11 @@ names only the daily-surface layer.
 The state column is a snapshot as of 2026-10-24. Each repository is the
 authority for its own state: the
 [atoms roadmap](https://github.com/verifiably/atoms/blob/main/docs/plans/README.md#status),
-the linked nodes and autonomy READMEs, the kernel's
-[adoption ledger's current-state summary](https://github.com/verifiably/beliefs/blob/main/docs/designs/2026-08-03-redesign-adoption-ledger.md#current-state-2026-10-28),
-and science's completed
-[coordination task](https://github.com/verifiably/science/blob/main/tasks/sci-f95f8b.md)
-and [first sharing milestone](https://github.com/verifiably/science/blob/main/tasks/sci-13050a.md).
+and the linked nodes, beliefs, science and autonomy READMEs. The snapshot predates
+the retirement of beliefs' conformance-cut process; its current checks are in the
+[development guide](https://github.com/verifiably/beliefs/blob/main/docs/development.md#gates-and-focused-runs).
 
-The [user and autonomy layer design](https://github.com/verifiably/beliefs/blob/main/docs/superpowers/specs/2026-08-29-user-and-autonomy-layer-design.md)
-specifies the top two layers. Its success criterion is a coding-agent session in
+The goal for the top two layers is a coding-agent session in
 which `next` ranks a proposition, `run` executes a real analysis under
 confinement, `verify` reaches clean-environment scope, and `assess` admits the
 result to a computed belief — every step a governed record.
@@ -286,33 +282,27 @@ result to a computed belief — every step a governed record.
 Each layer is specified before it is built, and the care taken scales with how
 much depends on it.
 
-The kernel is built most strictly. A **design** explains a boundary and ends in a
-table of **guarantee rows** with permanent labels such as G1 or W8a. A
-**conformance cut** is frozen before any code for it exists and selects the rows
-one slice of work will satisfy. Each selected check is paired with a deliberate
-**sabotage** of the code: the check must fail when the sabotage is applied, and a
-check that cannot fail does not count. A **results record** discharges the cut,
-and the kernel's adoption ledger and
-[implementation roadmap](https://github.com/verifiably/beliefs/blob/main/docs/plans/2026-08-29-implementation-roadmap.md)
-are updated in the same change
-([contracts and adoption](https://github.com/verifiably/beliefs/blob/main/docs/guide/contracts-and-adoption.md)).
+The kernel's public reference documents describe the current contracts. Its
+[development guide](https://github.com/verifiably/beliefs/blob/main/docs/development.md)
+explains the checks: unit and integration tests, cross-language parity, and
+acceptance tests that drive the real engine on a certified volume. Historical
+designs, conformance cuts and adoption records are archived outside the public
+code repository.
 
-The layers above use lighter tests shaped the same way, and they are measured
+The layers above have their own checks, and they are measured
 by running the whole stack on a real corpus: mm30, reproduced rather than
 migrated.
 
 ## Where to go next
 
 - **The kernel:** the
-  [beliefs contributor guide](https://github.com/verifiably/beliefs/blob/main/docs/guide/README.md) explains every
-  record type and boundary named above, one topic per page, each opening with a
-  plain-language summary. Its
-  [open questions](https://github.com/verifiably/beliefs/blob/main/docs/guide/open-questions.md) page lists what is
-  still undecided.
+  [beliefs guide](https://github.com/verifiably/beliefs/blob/main/docs/guide.md)
+  explains the model and walks through a real analysis; it links to the current
+  contracts and development guide.
 - **The daily surface:** the
   [science README](https://github.com/verifiably/science/blob/main/README.md)
   and its design documents.
 - **Autonomy:** the
   [autonomy README](https://github.com/verifiably/autonomy/blob/main/README.md).
 - **Terms:** the kernel's
-  [glossary](https://github.com/verifiably/beliefs/blob/main/docs/guide/glossary.md).
+  [glossary](https://github.com/verifiably/beliefs/blob/main/docs/glossary.md).
