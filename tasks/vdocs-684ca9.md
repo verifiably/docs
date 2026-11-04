@@ -8,7 +8,7 @@ complexity: low
 process: direct
 owner: main
 created: 2026-11-03T05:12:37Z
-updated: 2026-11-04T15:49:02Z
+updated: 2026-11-04T15:49:18Z
 started: 2026-11-04T15:44:30Z
 depends: [beliefs-a92cb7]
 tags: [docs]
@@ -28,3 +28,4 @@ Removed beliefs paths (now in the private records repository, no public URL), un
 - 2026-11-04T15:47:17Z (main): User explicitly approved repairing README.md and overview.md in place and committing with hooks enabled (this session). Replaced all 25 failing link occurrences with current public references or prose where the authority is private. Preserved the recorded scientific directions and the dated 2026-10-24 layer snapshot; qualified its historical cut reference. Updated the adjacent retired conformance-cut description from current beliefs docs/development.md. Rejected weakening/skipping the checker or linking private records: these would conceal broken public navigation. Verification: just test-fast and just hook-pre-push both exit 0, with no skipped-sibling warnings; the latter includes ops-check, ops-docs check, link checker, tasks check, and committed family check. git diff --check exits 0. Documentation-only change, no new runner tests; the link checker reports no numeric test count. No worktree or task scratch created.
 - 2026-11-04T15:49:01Z (main): review: impl round 1 — verdict: accept; findings: none; reviewer: codex/gpt-6.1-sol
 - 2026-11-04T15:49:02Z (main): attached: link-repair-review-report.md (1544 bytes): Independent read-only review of 2e77a9c: accepted, no actionable findings
+- 2026-11-04T15:49:18Z (main): Closeout accounting: repair commit 2e77a9c is integrated directly on main under the user-approved in-place exception. No branch left unmerged, no new worktree, no task scratch and no off-tree retained evidence on any host. Review is attached as link-repair-review-report.md (1544 bytes), verified present and nonempty. Existing ignored .codex/ and .worktrees entry were not changed. No surviving session processes (host-load --section session: nothing left running). No push or external write, no CI or GitHub publication check; targets and anchors verified against local siblings, and replacement beliefs/science paths also exist in their HEAD commits. Final gates: just test-fast, just hook-pre-push and git diff --check exit 0. Link checker inventory is 9 Markdown files and 32 sibling link occurrences; it emits no numeric test-case count. No new tests for this documentation-only repair. Broader ecosystem audit and sibling documentation repairs deliberately excluded; review agrees with that scope.
