@@ -267,7 +267,7 @@ names only the daily-surface layer.
 
 The state column is a snapshot as of 2026-10-24. Each repository is the
 authority for its own state: the
-[atoms roadmap](https://github.com/verifiably/atoms/blob/main/docs/plans/README.md#status),
+[atoms README](https://github.com/verifiably/atoms/blob/main/README.md),
 and the linked nodes, beliefs, science and autonomy READMEs. The snapshot predates
 the retirement of beliefs' conformance-cut process; its current checks are in the
 [development guide](https://github.com/verifiably/beliefs/blob/main/docs/development.md#gates-and-focused-runs).
