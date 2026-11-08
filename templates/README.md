@@ -33,7 +33,7 @@ it prints, or a call with what it returns. Omit when nothing runs.>
 ## Documentation
 
 <The reading entry points in reading order, each with what it answers: a guide, a
-standard, a designs or plans index, a glossary. Relative links within the repository.>
+standard or data model, a protocol, a glossary. Relative links within the repository.>
 
 ## License
 
