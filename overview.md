@@ -223,9 +223,10 @@ the stack predictable.
   records, and a tamper-evident log makes some removals detectable.
 - **Structure over prose.** What a record means is carried by typed fields.
   Prose is for people and never enters identity.
-- **Every computed answer names its inputs.** A belief names its policy and a
-  digest of the exact records it read; a world query names the epoch or the corpus states it
-  captured. There is no implicit "latest".
+- **Every computed answer names its inputs, or why there is none.** A belief
+  names its policy and a digest of the exact records it read; a `NoBelief` or a
+  refusal names its reason instead; a world query names the epoch or the corpus
+  states it captured. There is no implicit "latest".
 - **Inert by default.** Adding a new kind of record, or a new domain vocabulary,
   cannot accidentally open a new route into belief. There is exactly one route —
   a verified assessment of a claim — and the set of routes is closed.
