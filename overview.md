@@ -56,9 +56,9 @@ verifiably answers those questions layer by layer, from the disk up. `atoms`
 answers the one about the dead run: a change to many files is finished, undone,
 or halted with its evidence preserved, never silently half-done. `nodes` stores
 records and the relations between them in one on-disk format, with no scientific
-meaning of its own. `refs` lets a record carry identifiers drawn from established
-vocabularies, each pinned to a vocabulary release; it only parses, validates and
-records them. `beliefs` holds the scientific rules that answer the first
+meaning of its own. `refs`, above nodes and below the domain profiles, lets a
+record carry identifiers drawn from established vocabularies, each pinned to a
+vocabulary release; it only parses, validates and records them. `beliefs` holds the scientific rules that answer the first
 five: which data and code each result rests on, whether a run came out the same
 again, that only a checked analysis of data in hand counts and a paper's
 statement never does, how many results are independent of one another, and that
@@ -223,8 +223,8 @@ the stack predictable.
   records, and a tamper-evident log makes some removals detectable.
 - **Structure over prose.** What a record means is carried by typed fields.
   Prose is for people and never enters identity.
-- **Every answer names its inputs.** A belief names its policy and the exact
-  records it read; a world query names the epoch or the corpus states it
+- **Every computed answer names its inputs.** A belief names its policy and a
+  digest of the exact records it read; a world query names the epoch or the corpus states it
   captured. There is no implicit "latest".
 - **Inert by default.** Adding a new kind of record, or a new domain vocabulary,
   cannot accidentally open a new route into belief. There is exactly one route —
@@ -268,7 +268,7 @@ repository. The earlier, single-repository system was called Science; here
 | Storage | [`nodes`](https://github.com/verifiably/nodes/blob/main/README.md) | Generic storage of records and relations, with no scientific meaning | Built in Python and TypeScript over a shared on-disk format; the published 0.2.0 implements standard 2.0, and `main` implements standard 3.0, unreleased |
 | References | [`refs`](https://github.com/verifiably/refs/blob/main/README.md) | Identifiers drawn from vocabularies, each pinned to a release, parsed and validated offline | Built in Python and TypeScript against a pinned Bioregistry release; not yet published; used by quarry and lit, not yet wired into beliefs or science |
 | Epistemic kernel | [`beliefs`](https://github.com/verifiably/beliefs/blob/main/README.md) | Record kinds, identity, runs, verification, belief, the world index, correction, the log, and publication | One complete path built, from typed claim and held dataset through confined run and verification to a belief that counts independent assessments with equal weight; worlds and epochs, additive correction, a tamper-evident log and publication built around it; not yet published |
-| Daily surface | [`science`](https://github.com/verifiably/science/blob/main/README.md) | The commands people and coding agents use, over the CLI and MCP | Analysis, coordination, sharing and world commands built over the CLI and an MCP server; writes go through an attended `science serve` session |
+| Daily surface | [`science`](https://github.com/verifiably/science/blob/main/README.md) | The commands people and coding agents use, over the CLI and MCP | Analysis, coordination, sharing and world commands built over the CLI and an MCP server; writes go through an attended writer session that `science serve` (CLI) or `science mcp serve` (MCP) launches |
 | Autonomy | [`autonomy`](https://github.com/verifiably/autonomy/blob/main/README.md) | Running the daily surface unattended, inside a fixed envelope | Tiers, closing check, sandbox, model egress proxy, `autonomy analyst`, `autonomy command` and the launch side of `autonomy run` built; runs close `unwired` until science's run endpoint exists |
 
 The state column is a snapshot as of 2026-11-08. Each repository is the

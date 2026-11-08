@@ -38,6 +38,9 @@ it. On a fresh clone, run `git config core.hooksPath .githooks` once.
   snapshot; when a layer's state changes, update it or the date.
 - A member's label in `family.toml` is the layer column of the README table; a change
   to one is a change to both, and nothing checks it.
-- Adding or relabelling a member changes `family.toml`, the README table and the
-  overview's layer table in one commit; after it merges, `tools/ops-docs family publish`
-  from the main checkout writes the copy into each member, and each member commits it.
+- Adding a member changes, in one commit, `family.toml`, the README table, the
+  overview's layer prose and layer table, and every repository count (the
+  `identity.toml` abstract, regenerated with `just docs`, and the overview's). Relabelling
+  one changes `family.toml` and the README table, as above. After either merges,
+  `tools/ops-docs family publish` from the main checkout writes the copy into each
+  member, and each member commits it.
