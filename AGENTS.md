@@ -20,13 +20,14 @@ it. On a fresh clone, run `git config core.hooksPath .githooks` once.
 - `templates/README.md` — the member README template; `tools/check_links.py` skips
   `templates/`.
 - `tools/check_links.py` — this repository's own link checker.
-- `tools/tt`, `tools/ops-check`, `tools/ops-docs` — vendored from ops; update from there.
+- `tools/tt`, `tools/ops-check`, `tools/ops-docs`, `tools/README.md`,
+  `tools/code-organization.md` — vendored from ops; updated from ops.
 
 ## Rules
 
 - Ecosystem level only. A repository's own mechanics belong in that repository's
-  guide, beside the designs they summarize, so a design change updates them in the same
-  commit; here, link to them. Restating kernel detail here is how it drifts.
+  guide and reference documents, which the change altering them updates; here, link
+  to them. Restating kernel detail here is how it drifts.
 - Link across repositories with `https://github.com/verifiably/<repo>/blob/main/<path>`,
   never a relative `../<repo>` path, which breaks on GitHub; the link checker verifies
   only the first form.
@@ -37,3 +38,9 @@ it. On a fresh clone, run `git config core.hooksPath .githooks` once.
   snapshot; when a layer's state changes, update it or the date.
 - A member's label in `family.toml` is the layer column of the README table; a change
   to one is a change to both, and nothing checks it.
+- Adding a member changes, in one commit, `family.toml`, the README table, the
+  overview's layer prose and layer table, and every repository count (the
+  `identity.toml` abstract, regenerated with `just docs`, and the overview's). Relabelling
+  one changes `family.toml` and the README table, as above. After either merges,
+  `tools/ops-docs family publish` from the main checkout writes the copy into each
+  member, and each member commits it.

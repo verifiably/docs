@@ -56,7 +56,9 @@ verifiably answers those questions layer by layer, from the disk up. `atoms`
 answers the one about the dead run: a change to many files is finished, undone,
 or halted with its evidence preserved, never silently half-done. `nodes` stores
 records and the relations between them in one on-disk format, with no scientific
-meaning of its own. `beliefs` holds the scientific rules that answer the first
+meaning of its own. `refs`, above nodes and below the domain profiles, lets a
+record carry identifiers drawn from established vocabularies, each pinned to a
+vocabulary release; it only parses, validates and records them. `beliefs` holds the scientific rules that answer the first
 five: which data and code each result rests on, whether a run came out the same
 again, that only a checked analysis of data in hand counts and a paper's
 statement never does, how many results are independent of one another, and that
@@ -67,7 +69,7 @@ the records it used. `autonomy` says what may run unattended and under what
 limits, and runs it through the same commands, so what an agent writes is
 checked exactly as a person's work is. The rest of this overview builds those
 answers up from the goal; [the layers of the stack](#the-layers-of-the-stack)
-names the five repositories and the state of each.
+names the six repositories and the state of each.
 
 ## What it is for
 
@@ -170,16 +172,20 @@ Terms in **bold** are the record types the rest of the guide explains.
    proposition is combined into a **belief**. Here there is one, and it points
    neither way, so the answer is `NoBelief(no-directional-outcome)` — an honest
    "no evidence either way", never a fake zero. As blocks from other datasets
-   accumulate, each checked and independent one adds its direction, and the
-   answer always comes with a fingerprint of every record and rule it used.
+   accumulate, each checked and independent one adds its direction. A computed
+   belief names the policy it used and a digest of every record it read; a
+   `NoBelief` names its reason.
 
 ```text
-proposition ◀──assesses── assessment ──derived from──▶ run ──observes──▶ held dataset
-     ▲                        ▲                          │
-     │                        │                          └── run again and compared ──▶ verification
-     │                   counts only when that verification is a clean-environment match
+proposition ◀──assesses── assessment ──produced_by──▶ run ──observes──▶ held dataset
+     │                        ▲
+     │                        └──verifies── verification   (the run repeated from scratch
+     │                                                       and compared; a clean-environment
+     │                                                       match admits the assessment)
      │
- source assertion   (a paper's statement: recorded, never evidence by itself)
+     └── belief   (computed on request over the proposition's admitted assessments)
+
+source ◀──anchored_in── source assertion   (a paper's statement: recorded, no route to belief)
 ```
 
 ## The main ideas, grouped
@@ -203,7 +209,7 @@ one-line definitions.
 ## Principles that recur
 
 The same few rules appear on every page. Knowing them makes most decisions in
-the designs predictable.
+the stack predictable.
 
 - **Derived, not stored.** Belief, a record's standing after retractions,
   whether a dataset is held, human-readable labels, and whether an operation
@@ -217,9 +223,10 @@ the designs predictable.
   records, and a tamper-evident log makes some removals detectable.
 - **Structure over prose.** What a record means is carried by typed fields.
   Prose is for people and never enters identity.
-- **Every answer names its inputs.** A belief names its policy and the exact
-  records it read; a world query names the epoch or the corpus states it
-  captured. There is no implicit "latest".
+- **Every computed answer names its inputs, or why there is none.** A belief
+  names its policy and a digest of the exact records it read; a `NoBelief` or a
+  refusal names its reason instead; a world query names the epoch or the corpus
+  states it captured. There is no implicit "latest".
 - **Inert by default.** Adding a new kind of record, or a new domain vocabulary,
   cannot accidentally open a new route into belief. There is exactly one route —
   a verified assessment of a claim — and the set of routes is closed.
@@ -237,7 +244,7 @@ of the goal. Three directions matter for reading the rest of the guide:
 - **Comparing models.** A **composite** records a structure over several claims,
   such as a causal diagram, and reads each member's belief. That lets the
   evidence for one structure be set beside another's; how plausibility should be
-  assigned across competing models is still open.
+  assigned across competing models is a direction, not yet a design.
 - **Starting from observation.** Today's path begins with a stated claim and an
   analysis written for it. The intended complement begins with the data:
   characterize datasets of different types from several angles using simple,
@@ -252,30 +259,29 @@ to work on next.
 
 ## The layers of the stack
 
-The ecosystem is called **verifiably**. It has five layers, each its own
-repository. The earlier, single-repository system was called Science, and the
-kernel's banked designs still use "Science" for the whole stack; here `science`
-names only the daily-surface layer.
+The ecosystem is called **verifiably**. It has six layers, each its own
+repository. The earlier, single-repository system was called Science; here
+`science` names only the daily-surface layer.
 
 | Layer | Repository | What it does | State |
 |---|---|---|---|
-| Filesystem effects | [`atoms`](https://github.com/verifiably/atoms/blob/main/README.md) | Crash-safe, atomic writes to disk, with a record made before each change | Built on Linux, with crash certification pinned to a kernel and volume configuration; the macOS backend remains unbuilt |
-| Storage | [`nodes`](https://github.com/verifiably/nodes/blob/main/README.md) | Generic storage of records and relations, with no scientific meaning | Built in Python and TypeScript over a shared on-disk format |
-| Epistemic kernel | [`beliefs`](https://github.com/verifiably/beliefs/blob/main/README.md) | Record kinds, identity, runs, verification, belief, the world index, correction, the log, and publication | Built through conformance cut 46, including local and remote publish |
-| Daily surface | [`science`](https://github.com/verifiably/science/blob/main/README.md) | The commands people and coding agents use, over the CLI and MCP | Command framework, belief-path and coordination commands built; initial sharing between installations over git built for non-overlapping records |
-| Autonomy | [`autonomy`](https://github.com/verifiably/autonomy/blob/main/README.md) | Running the daily surface unattended, inside a fixed envelope | Tiers, closing check, sandbox, launch side of `autonomy run` and model proxy built; runs close `unwired` until science's run endpoint exists |
+| Filesystem effects | [`atoms`](https://github.com/verifiably/atoms/blob/main/README.md) | Crash-safe, atomic writes to disk, with a record made before each change | Built on Linux and published on PyPI; crash-certified configurations are an allowlist and every other configuration fails closed; the macOS backend is not yet built |
+| Storage | [`nodes`](https://github.com/verifiably/nodes/blob/main/README.md) | Generic storage of records and relations, with no scientific meaning | Built in Python and TypeScript over a shared on-disk format; the published 0.2.0 implements standard 2.0, and `main` implements standard 3.0, unreleased |
+| References | [`refs`](https://github.com/verifiably/refs/blob/main/README.md) | Identifiers drawn from vocabularies, each pinned to a release, parsed and validated offline | Built in Python and TypeScript against a pinned Bioregistry release; not yet published; used by quarry and lit, not yet wired into beliefs or science |
+| Epistemic kernel | [`beliefs`](https://github.com/verifiably/beliefs/blob/main/README.md) | Record kinds, identity, runs, verification, belief, the world index, correction, the log, and publication | One complete path built, from typed claim and held dataset through confined run and verification to a belief that counts independent assessments with equal weight; worlds and epochs, additive correction, a tamper-evident log and publication built around it; not yet published |
+| Daily surface | [`science`](https://github.com/verifiably/science/blob/main/README.md) | The commands people and coding agents use, over the CLI and MCP | Analysis, coordination, sharing and world commands built over the CLI and an MCP server; writes go through an attended writer session that `science serve` (CLI) or `science mcp serve` (MCP) launches |
+| Autonomy | [`autonomy`](https://github.com/verifiably/autonomy/blob/main/README.md) | Running the daily surface unattended, inside a fixed envelope | Tiers, closing check, sandbox, model egress proxy, `autonomy analyst`, `autonomy command` and the launch side of `autonomy run` built; runs close `unwired` until science's run endpoint exists |
 
-The state column is a snapshot as of 2026-10-24. Each repository is the
+The state column is a snapshot as of 2026-11-08. Each repository is the
 authority for its own state: the
 [atoms README](https://github.com/verifiably/atoms/blob/main/README.md),
-and the linked nodes, beliefs, science and autonomy READMEs. The snapshot predates
-the retirement of beliefs' conformance-cut process; its current checks are in the
-[development guide](https://github.com/verifiably/beliefs/blob/main/docs/development.md#gates-and-focused-runs).
+and the linked nodes, refs, beliefs, science and autonomy READMEs.
 
 The goal for the top two layers is a coding-agent session in
 which `next` ranks a proposition, `run` executes a real analysis under
-confinement, `verify` reaches clean-environment scope, and `assess` admits the
-result to a computed belief — every step a governed record.
+confinement, `assess` derives its assessment, `verify` checks it at
+clean-environment scope, and the result is admitted to a computed belief — every
+step a governed record.
 
 ## How it is built
 
@@ -301,7 +307,7 @@ migrated.
   contracts and development guide.
 - **The daily surface:** the
   [science README](https://github.com/verifiably/science/blob/main/README.md)
-  and its design documents.
+  and its guide.
 - **Autonomy:** the
   [autonomy README](https://github.com/verifiably/autonomy/blob/main/README.md).
 - **Terms:** the kernel's
