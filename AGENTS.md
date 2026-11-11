@@ -7,10 +7,11 @@ The verifiably ecosystem's front door: its goal, overview, and repository map
 ## Gates
 
 `just check` runs ops-check, ops-docs check, the link checker, and `tasks check`; the
-pre-commit hook runs it. `just test` runs the link checker alone. The link checker
-verifies `https://github.com/verifiably/<repo>/blob/main/<path>` links against the
-sibling checkout `../<repo>` and reports a sibling that is absent rather than passing
-it. On a fresh clone, run `git config core.hooksPath .githooks` once.
+pre-commit hook runs it. `just test` (and `just test-fast`) runs the link checker and
+`tests/`. The link checker verifies `https://github.com/verifiably/<repo>/blob/main/<path>`
+links against the main checkout's sibling `../<repo>` and reports a sibling that is
+absent rather than passing it. On a fresh clone, run `git config core.hooksPath .githooks`
+once.
 
 ## Layout
 
@@ -20,6 +21,7 @@ it. On a fresh clone, run `git config core.hooksPath .githooks` once.
 - `templates/README.md` — the member README template; `scripts/check_links.py` skips
   `templates/`.
 - `scripts/check_links.py` — this repository's own link checker.
+- `tests/` — isolated unit tests for `scripts/check_links.py`.
 - `tools/tt`, `tools/ops-check`, `tools/ops-docs`, `tools/README.md`,
   `tools/code-organization.md` — vendored from ops; updated from ops.
 

@@ -3,7 +3,8 @@
 
 A relative link must resolve here, and a `#fragment` on a Markdown target must name a
 heading there. A link of the form `https://github.com/verifiably/<repo>/blob/main/<path>`
-(or `/tree/main/`) is checked the same way against the sibling checkout `../<repo>`,
+(or `/tree/main/`) is checked the same way against the sibling checkout `../<repo>` beside
+the main checkout (resolved through Git worktree metadata when run in a linked worktree),
 because this repository exists to point into the others and those pointers are what rot.
 A sibling that is not checked out on this machine is reported and skipped, never passed.
 Files under any directory named `templates` are skipped, at any depth, like `tasks`: a
@@ -14,18 +15,79 @@ Exit status: 0 when every checked link resolves, 1 otherwise.
 
 from __future__ import annotations
 
+import os
 import re
+import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-SIBLINGS = ROOT.parent
 LINK = re.compile(r"(?<!!)\[[^]]*]\(([^)\s]+)(?:\s[^)]*)?\)")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*$", re.MULTILINE)
 FENCE = re.compile(r"^```.*?^```", re.MULTILINE | re.DOTALL)
 GITHUB = re.compile(r"\Ahttps://github\.com/verifiably/([\w.-]+)/(?:blob|tree)/main/(.+)\Z")
 SKIP_DIRS = {".git", "tasks", ".worktrees", ".tt", "templates"}
+LOCAL_GIT_VARS = {
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    "GIT_COMMON_DIR",
+    "GIT_CONFIG",
+    "GIT_CONFIG_COUNT",
+    "GIT_CONFIG_PARAMETERS",
+    "GIT_DIR",
+    "GIT_GRAFT_FILE",
+    "GIT_IMPLICIT_WORK_TREE",
+    "GIT_INDEX_FILE",
+    "GIT_INTERNAL_SUPER_PREFIX",
+    "GIT_NAMESPACE",
+    "GIT_NO_REPLACE_OBJECTS",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_PREFIX",
+    "GIT_REPLACE_REF_BASE",
+    "GIT_SHALLOW_FILE",
+    "GIT_WORK_TREE",
+}
+
+
+def git_env() -> dict[str, str]:
+    """Environment for querying `ROOT`'s own Git metadata without inherited hook routing."""
+    return {
+        k: v
+        for k, v in os.environ.items()
+        if k not in LOCAL_GIT_VARS and not k.startswith(("GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_"))
+    }
+
+
+def main_checkout(root: Path) -> Path:
+    """Locate the main worktree for `root` from Git worktree metadata."""
+    dot_git = root / ".git"
+    if not dot_git.exists() and not dot_git.is_symlink():
+        raise RuntimeError(f"{root} has no .git metadata")
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(root), "worktree", "list", "--porcelain", "-z"],
+            env=git_env(),
+            capture_output=True,
+            text=True,
+        )
+    except OSError as exc:
+        raise RuntimeError(f"failed to run git: {exc}") from exc
+    if proc.returncode != 0:
+        detail = proc.stderr.strip() or f"git exited {proc.returncode}"
+        raise RuntimeError(f"cannot read git worktree metadata for {root}: {detail}")
+    stanza: list[str] = []
+    for entry in proc.stdout.split("\0"):
+        if not entry:
+            break
+        stanza.append(entry)
+    if not stanza or not stanza[0].startswith("worktree "):
+        raise RuntimeError(f"unexpected git worktree output for {root}")
+    if "bare" in stanza[1:]:
+        raise RuntimeError(f"{root} belongs to a bare repository with no main checkout")
+    checkout = Path(stanza[0].removeprefix("worktree ")).resolve()
+    if not checkout.is_dir():
+        raise RuntimeError(f"main checkout does not exist: {checkout}")
+    return checkout
 
 
 def heading_slugs(text: str) -> set[str]:
@@ -53,6 +115,12 @@ def markdown_files() -> list[Path]:
 
 
 def main() -> int:
+    try:
+        siblings = main_checkout(ROOT).parent
+    except RuntimeError as exc:
+        print(f"check_links.py: {exc}", file=sys.stderr)
+        return 1
+
     errors: list[str] = []
     skipped: set[str] = set()
     for path in markdown_files():
@@ -61,18 +129,42 @@ def main() -> int:
             parts = urlsplit(raw)
             if github := GITHUB.match(raw.split("#", 1)[0]):
                 repo, rel = github.groups()
-                sibling = SIBLINGS / repo
+                rel_text = unquote(rel)
+                rel_parts = PurePosixPath(rel_text).parts
+                if repo in {".", ".."}:
+                    errors.append(f"{path.relative_to(ROOT)}: invalid repository in link: {raw}")
+                    continue
+                if (
+                    not rel_parts
+                    or rel_text.startswith("/")
+                    or "\\" in rel_text
+                    or any(part in {".", ".."} for part in rel_parts)
+                ):
+                    errors.append(f"{path.relative_to(ROOT)}: invalid path in link: {raw}")
+                    continue
+                sibling = siblings / repo
                 if not sibling.is_dir():
                     skipped.add(repo)
                     continue
-                error = check_target(path, sibling / unquote(rel), parts.fragment, raw)
+                sibling_root = sibling.resolve()
+                target = (sibling_root / PurePosixPath(*rel_parts)).resolve()
+                if not target.is_relative_to(sibling_root):
+                    errors.append(
+                        f"{path.relative_to(ROOT)}: target escapes sibling repository: {raw}"
+                    )
+                    continue
+                error = check_target(path, target, parts.fragment, raw)
             elif parts.scheme or parts.netloc:
                 continue
             elif parts.path.startswith("/"):
                 error = f"{path.relative_to(ROOT)}: absolute link is not allowed: {raw}"
             else:
-                target = path if not parts.path else path.parent / unquote(parts.path)
-                error = check_target(path, target, parts.fragment, raw)
+                raw_target = path if not parts.path else path.parent / unquote(parts.path)
+                target = raw_target.resolve()
+                if not target.is_relative_to(ROOT):
+                    error = f"{path.relative_to(ROOT)}: target escapes repository: {raw}"
+                else:
+                    error = check_target(path, target, parts.fragment, raw)
             if error:
                 errors.append(error)
     for repo in sorted(skipped):

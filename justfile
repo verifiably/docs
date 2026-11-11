@@ -23,9 +23,9 @@ tt := "python3 tools/tt"
 # The three commands, each written once. Recipes and hooks all run these, so a hook can
 # never drift from the gate it is supposed to be. Avoid single quotes inside them.
 # With no affected-only mechanism, set fast_cmd to the same command as test_cmd and say
-# so here (this repository has none: both run the link checker); the target must always exist and the report shows the gap as equal durations.
-fast_cmd := "python3 scripts/check_links.py"
-test_cmd := "python3 scripts/check_links.py"
+# so here (this repository has none: both run the link checker and its unit tests); the target must always exist and the report shows the gap as equal durations.
+fast_cmd := "python3 scripts/check_links.py && python3 -B -m unittest discover -s tests --durations 10 2>&1"
+test_cmd := "python3 scripts/check_links.py && python3 -B -m unittest discover -s tests --durations 10 2>&1"
 check_cmd := "python3 tools/ops-check && python3 tools/ops-docs check && python3 scripts/check_links.py && tasks check"
 
 # What a fresh checkout or worktree needs before the suite can run: dependency installs
