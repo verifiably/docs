@@ -218,8 +218,9 @@ class CheckLinksWorktreeTests(unittest.TestCase):
     def test_github_link_rejects_escape_outside_sibling(self) -> None:
         ws = self.tmp / "ws"
         atoms = ws / "atoms"
-        atoms.mkdir(parents=True)
+        (atoms / "docs").mkdir(parents=True)
         (atoms / "README.md").write_text("# atoms\n", encoding="utf-8")
+        (atoms / "docs" / "guide.md").write_text("# guide\n", encoding="utf-8")
         (ws / "secret.md").write_text("# outside sibling\n", encoding="utf-8")
         (atoms / "escape.md").symlink_to(ws / "secret.md")
 
@@ -227,8 +228,11 @@ class CheckLinksWorktreeTests(unittest.TestCase):
         self.install_checker(main_repo)
         (main_repo / "README.md").write_text(
             "# docs\n\n"
+            "- [tree](https://github.com/verifiably/atoms/tree/main/docs/)\n"
             "- [raw](https://github.com/verifiably/atoms/blob/main/../secret.md)\n"
             "- [encoded](https://github.com/verifiably/atoms/blob/main/%2e%2e/secret.md)\n"
+            "- [dot](https://github.com/verifiably/atoms/blob/main/./README.md)\n"
+            "- [doubleslash](https://github.com/verifiably/atoms/blob/main/docs//guide.md)\n"
             "- [repo](https://github.com/verifiably/../blob/main/ws/secret.md)\n"
             "- [symlink](https://github.com/verifiably/atoms/blob/main/escape.md)\n",
             encoding="utf-8",
@@ -238,8 +242,18 @@ class CheckLinksWorktreeTests(unittest.TestCase):
 
         res = self.run_checker(main_repo)
         self.assertEqual(res.returncode, 1, msg=res.stderr)
+        expected_errors = [
+            "README.md: invalid path in link: https://github.com/verifiably/atoms/blob/main/../secret.md",
+            "README.md: invalid path in link: https://github.com/verifiably/atoms/blob/main/%2e%2e/secret.md",
+            "README.md: invalid path in link: https://github.com/verifiably/atoms/blob/main/./README.md",
+            "README.md: invalid path in link: https://github.com/verifiably/atoms/blob/main/docs//guide.md",
+            "README.md: invalid repository in link: https://github.com/verifiably/../blob/main/ws/secret.md",
+            "README.md: target escapes sibling repository: https://github.com/verifiably/atoms/blob/main/escape.md",
+        ]
+        for expected in expected_errors:
+            self.assertIn(expected, res.stderr)
         lines = [line for line in res.stderr.splitlines() if "README.md:" in line]
-        self.assertEqual(len(lines), 4, msg=res.stderr)
+        self.assertEqual(len(lines), len(expected_errors), msg=res.stderr)
 
     def test_relative_link_inside_repo_passes_and_escape_outside_repo_fails(self) -> None:
         ws = self.tmp / "ws"
@@ -267,6 +281,10 @@ class CheckLinksWorktreeTests(unittest.TestCase):
         bare = self.tmp / "bare" / "docs.git"
         bare.mkdir(parents=True)
         self.run_git(bare, "init", "--bare", "-b", "main")
+        self.assertEqual(
+            Path(self.run_git(bare, "rev-parse", "--absolute-git-dir")).resolve(),
+            bare.resolve(),
+        )
 
         seed = self.init_repo(self.tmp / "seed")
         self.install_checker(seed)
@@ -286,20 +304,48 @@ class CheckLinksWorktreeTests(unittest.TestCase):
         self.assertNotIn("skipped:", res.stderr)
 
     def test_broken_git_metadata_fails_closed_instead_of_skipping_siblings(self) -> None:
-        broken = self.tmp / "broken-wt"
-        broken.mkdir()
-        self.install_checker(broken)
-        (broken / ".git").write_text(
+        ws = self.tmp / "ws"
+        atoms = ws / "atoms"
+        atoms.mkdir(parents=True)
+        (atoms / "README.md").write_text("# atoms\n", encoding="utf-8")
+
+        outer = self.init_repo(ws / "outer")
+        (outer / "README.md").write_text("# outer\n", encoding="utf-8")
+        self.run_git(outer, "add", ".")
+        self.run_git(outer, "commit", "-m", "chore: outer")
+
+        broken_gitfile = outer / "broken-gitfile"
+        broken_gitfile.mkdir()
+        self.install_checker(broken_gitfile)
+        (broken_gitfile / ".git").write_text(
             f"gitdir: {self.tmp / 'missing-gitdir'}\n", encoding="utf-8"
         )
-        (broken / "README.md").write_text(
+        (broken_gitfile / "README.md").write_text(
             "# docs\n\n[atoms](https://github.com/verifiably/atoms/blob/main/README.md)\n",
             encoding="utf-8",
         )
 
-        res = self.run_checker(broken)
-        self.assertEqual(res.returncode, 1, msg=res.stderr)
-        self.assertNotIn("skipped:", res.stderr)
+        broken_symlink = outer / "broken-symlink"
+        broken_symlink.mkdir()
+        self.install_checker(broken_symlink)
+        (broken_symlink / ".git").symlink_to(self.tmp / "missing-target")
+        (broken_symlink / "README.md").write_text(
+            "# docs\n\n[atoms](https://github.com/verifiably/atoms/blob/main/README.md)\n",
+            encoding="utf-8",
+        )
+
+        incomplete_gitdir = outer / "incomplete-gitdir"
+        (incomplete_gitdir / ".git").mkdir(parents=True)
+        self.install_checker(incomplete_gitdir)
+        (incomplete_gitdir / "README.md").write_text(
+            "# docs\n\n[atoms](https://github.com/verifiably/atoms/blob/main/README.md)\n",
+            encoding="utf-8",
+        )
+
+        for candidate in (broken_gitfile, broken_symlink, incomplete_gitdir):
+            res = self.run_checker(candidate)
+            self.assertEqual(res.returncode, 1, msg=f"{candidate}: {res.stderr}")
+            self.assertNotIn("skipped:", res.stderr)
 
 
 if __name__ == "__main__":

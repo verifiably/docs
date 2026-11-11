@@ -49,24 +49,26 @@ LOCAL_GIT_VARS = {
 }
 
 
-def git_env() -> dict[str, str]:
-    """Environment for querying `ROOT`'s own Git metadata without inherited hook routing."""
-    return {
+def git_env(root: Path) -> dict[str, str]:
+    """Environment for querying `root`'s own Git metadata without inherited hook routing."""
+    env = {
         k: v
         for k, v in os.environ.items()
         if k not in LOCAL_GIT_VARS and not k.startswith(("GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_"))
     }
+    env["GIT_CEILING_DIRECTORIES"] = str(root.resolve().parent)
+    return env
 
 
 def main_checkout(root: Path) -> Path:
     """Locate the main worktree for `root` from Git worktree metadata."""
     dot_git = root / ".git"
-    if not dot_git.exists() and not dot_git.is_symlink():
+    if not dot_git.exists():
         raise RuntimeError(f"{root} has no .git metadata")
     try:
         proc = subprocess.run(
             ["git", "-C", str(root), "worktree", "list", "--porcelain", "-z"],
-            env=git_env(),
+            env=git_env(root),
             capture_output=True,
             text=True,
         )
@@ -130,7 +132,8 @@ def main() -> int:
             if github := GITHUB.match(raw.split("#", 1)[0]):
                 repo, rel = github.groups()
                 rel_text = unquote(rel)
-                rel_parts = PurePosixPath(rel_text).parts
+                trimmed = rel_text.removesuffix("/")
+                rel_parts = trimmed.split("/") if trimmed else []
                 if repo in {".", ".."}:
                     errors.append(f"{path.relative_to(ROOT)}: invalid repository in link: {raw}")
                     continue
@@ -138,7 +141,7 @@ def main() -> int:
                     not rel_parts
                     or rel_text.startswith("/")
                     or "\\" in rel_text
-                    or any(part in {".", ".."} for part in rel_parts)
+                    or any(part in {"", ".", ".."} for part in rel_parts)
                 ):
                     errors.append(f"{path.relative_to(ROOT)}: invalid path in link: {raw}")
                     continue
