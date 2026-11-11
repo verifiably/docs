@@ -17,9 +17,9 @@ it. On a fresh clone, run `git config core.hooksPath .githooks` once.
 - `overview.md` — the ecosystem overview; `README.md` — the repository map.
 - `family.toml` — the family declaration; `tools/ops-docs family check` at pre-push
   judges every member's committed copy against it.
-- `templates/README.md` — the member README template; `tools/check_links.py` skips
+- `templates/README.md` — the member README template; `scripts/check_links.py` skips
   `templates/`.
-- `tools/check_links.py` — this repository's own link checker.
+- `scripts/check_links.py` — this repository's own link checker.
 - `tools/tt`, `tools/ops-check`, `tools/ops-docs`, `tools/README.md`,
   `tools/code-organization.md` — vendored from ops; updated from ops.
 

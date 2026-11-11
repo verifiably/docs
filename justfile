@@ -24,9 +24,9 @@ tt := "python3 tools/tt"
 # never drift from the gate it is supposed to be. Avoid single quotes inside them.
 # With no affected-only mechanism, set fast_cmd to the same command as test_cmd and say
 # so here (this repository has none: both run the link checker); the target must always exist and the report shows the gap as equal durations.
-fast_cmd := "python3 tools/check_links.py"
-test_cmd := "python3 tools/check_links.py"
-check_cmd := "python3 tools/ops-check && python3 tools/ops-docs check && python3 tools/check_links.py && tasks check"
+fast_cmd := "python3 scripts/check_links.py"
+test_cmd := "python3 scripts/check_links.py"
+check_cmd := "python3 tools/ops-check && python3 tools/ops-docs check && python3 scripts/check_links.py && tasks check"
 
 # What a fresh checkout or worktree needs before the suite can run: dependency installs
 # (npm ci, uv sync) and any gitignored inputs the tests read, hydrated from the main

@@ -21,7 +21,8 @@ sibling repositories when they are checked out beside this one.
 - `templates/README.md` — the README a member starts from.
 - [Guided-tour skill](skills/guided-tour/SKILL.md) — a personal prototype for live
   repository tours with understanding checks; not installed globally.
-- `tools/` — the link checker, and tooling vendored from ops.
+- `scripts/` — the link checker.
+- `tools/` — tooling vendored from ops.
 - Task records live in the records root (`tasks where` names it), managed with the `tasks` CLI.
 
 ## Repositories
