@@ -53,23 +53,23 @@ that such a project cannot answer, once it is more than a few weeks old:
   same questions, asked about a program nobody watched.
 
 verifiably answers those questions layer by layer, from the disk up. `atoms`
-answers the one about the dead run: a change to many files is finished, undone,
-or halted with its evidence preserved, never silently half-done. `nodes` stores
+answers the one about the dead run: a change to many files is finished, undone, or
+halted with its evidence preserved, never silently half-done. `nodes` stores
 records and the relations between them in one on-disk format, with no scientific
 meaning of its own. `refs`, above nodes and below the domain profiles, lets a
 record carry identifiers drawn from established vocabularies, each pinned to a
-vocabulary release; it only parses, validates and records them. `beliefs` holds the scientific rules that answer the first
-five: which data and code each result rests on, whether a run came out the same
-again, that only a checked analysis of data in hand counts and a paper's
-statement never does, how many results are independent of one another, and that
-history is only ever added to, so an earlier version and the reason it changed
-are never lost. `science` is the set of commands a person or a coding agent runs
-to do that work, every write a record the kernel checks and every read naming
-the records it used. `autonomy` says what may run unattended and under what
-limits, and runs it through the same commands, so what an agent writes is
+vocabulary release; it only parses, validates and records them. `beliefs` holds the
+scientific rules that answer the first five: which data and code each result rests
+on, whether a run came out the same again, that only a checked analysis of data in
+hand counts and a paper's statement never does, how many results are independent of
+one another, and that history is only ever added to, so an earlier version and the
+reason it changed are never lost. `science` is the set of commands a person or a
+coding agent runs to do that work, every write a record the kernel checks and every
+read naming the records it used. `autonomy` says what may run unattended and under
+what limits, and runs it through the same commands, so what an agent writes is
 checked exactly as a person's work is. The rest of this overview builds those
-answers up from the goal; [the layers of the stack](#the-layers-of-the-stack)
-names the six repositories and the state of each.
+answers up from the goal; [the layers of the stack](#the-layers-of-the-stack) names
+the six repositories and the state of each.
 
 ## What it is for
 
@@ -223,7 +223,7 @@ the stack predictable.
   records, and a tamper-evident log makes some removals detectable.
 - **Structure over prose.** What a record means is carried by typed fields.
   Prose is for people and never enters identity.
-- **Every computed answer names its inputs, or why there is none.** A belief
+- **Every computed answer names its inputs, or why it has no value.** A belief
   names its policy and a digest of the exact records it read; a `NoBelief` or a
   refusal names its reason instead; a world query names the epoch or the corpus
   states it captured. There is no implicit "latest".
