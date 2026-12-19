@@ -23,7 +23,7 @@ once.
 - `scripts/check_links.py` — this repository's own link checker.
 - `tests/` — isolated unit tests for `scripts/check_links.py`.
 - `tools/tt`, `tools/ops-check`, `tools/ops-docs`, `tools/README.md`,
-  `tools/code-organization.md` — vendored from ops; updated from ops.
+  `tools/code-organization.md` — vendored from ops; update there.
 
 ## Rules
 
@@ -42,7 +42,7 @@ once.
   to one is a change to both, and nothing checks it.
 - Adding a member changes, in one commit, `family.toml`, the README table, the
   overview's layer prose and layer table, and every repository count (the
-  `identity.toml` abstract, regenerated with `just docs`, and the overview's). Relabelling
-  one changes `family.toml` and the README table, as above. After either merges,
-  `tools/ops-docs family publish` from the main checkout writes the copy into each
-  member, and each member commits it.
+  `identity.toml` abstract, regenerated with `just docs`, and the overview's).
+  Relabelling one changes `family.toml` and the README table, as above. After either
+  merges, `tools/ops-docs family publish` from the main checkout writes the copy into
+  each member, and each member commits it.
